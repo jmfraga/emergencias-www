@@ -1,0 +1,12 @@
+---
+interface Props { variant?: 'default' | 'narrow' | 'wide'; class?: string }
+const { variant = 'default', class: cls = '' } = Astro.props;
+const anchos = {
+  narrow: 'max-w-3xl',
+  default: 'max-w-6xl',
+  wide: 'max-w-7xl',
+};
+---
+<div class={`${anchos[variant]} mx-auto px-4 sm:px-6 lg:px-8 ${cls}`}>
+  <slot />
+</div>

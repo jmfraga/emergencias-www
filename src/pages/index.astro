@@ -1,0 +1,280 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, aniosTrayectoria } from '../utils/empresa';
+import { waGeneral, waEmpresas } from '../utils/whatsapp';
+import { faqLd, type FaqItem } from '../utils/seo';
+
+const cursos = (await getCollection('cursos')).sort((a, b) => a.data.order - b.data.order);
+
+// Rutas por intención. El brief lo pide explícitamente: quien busca ACLS y
+// una empresa que capacita a 50 personas no deben recorrer el mismo camino.
+const SEGMENTOS = [
+  { titulo: 'Profesionales de la salud', texto: 'BLS, ACLS, PALS y ASLS con certificación oficial de la AHA.', href: '/cursos', cta: 'Ver cursos' },
+  { titulo: 'Empresas e instituciones', texto: 'Programas de RCP, DEA y primeros auxilios para tu personal.', href: '/empresas', cta: 'Solicitar cotización' },
+  { titulo: 'Público general y familias', texto: 'Aprende a responder ante una emergencia. No necesitas formación médica.', href: '/cursos/heartsaver', cta: 'Conocer Heartsaver' },
+  { titulo: 'Escuelas y comunidad', texto: 'Capacitación para personal docente, administrativo y servicio médico.', href: '/escuelas', cta: 'Solicitar propuesta' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: '¿Qué es un Centro Internacional de Entrenamiento de la AHA?',
+    a: 'Es una organización autorizada por la American Heart Association para impartir sus cursos y emitir sus credenciales oficiales. Asesores en Emergencias opera con el identificador ZL20502 desde Querétaro, México, y las eCards que emite son válidas internacionalmente.',
+  },
+  {
+    q: '¿Qué es una eCard y cómo la recibo?',
+    a: 'La eCard es la credencial digital oficial de la American Heart Association. Al acreditar el curso, la AHA la emite a tu nombre y llega a tu correo electrónico. Puedes consultarla y compartirla en línea, y tiene una vigencia recomendada de dos años.',
+  },
+  {
+    q: '¿Cuánto cuestan los cursos y qué incluye el precio?',
+    a: 'Los precios se publican con IVA incluido en la página de cada curso, y comprenden los materiales digitales oficiales de la AHA, las prácticas con equipo de simulación, las evaluaciones y la eCard correspondiente. Los precios aplican en Querétaro; para capacitación en otra ciudad pueden aplicar viáticos.',
+  },
+  {
+    q: '¿Necesito ser profesional de la salud para tomar un curso?',
+    a: 'Depende del curso. BLS, ACLS, PALS y ASLS están dirigidos a profesionales de la salud. Heartsaver está diseñado específicamente para personas sin formación médica: personal de empresas y escuelas, familias y público en general.',
+  },
+  {
+    q: '¿Cuándo son las próximas fechas?',
+    a: 'Las fechas se programan de forma continua durante todo el año y se confirman por WhatsApp. Escríbenos indicando el curso que te interesa y te avisamos en cuanto abra el siguiente grupo. Los grupos son de máximo 12 participantes.',
+  },
+  {
+    q: '¿Capacitan en toda la República Mexicana?',
+    a: 'Sí. Además de nuestra sede en Querétaro, contamos con una red de 16 sitios de entrenamiento con presencia en 14 estados del país. También llevamos la capacitación a las instalaciones de empresas e instituciones.',
+  },
+];
+---
+
+<BaseLayout
+  title="Asesores en Emergencias — Cursos AHA de BLS, ACLS, PALS y primeros auxilios"
+  description="Centro Internacional de Entrenamiento de la American Heart Association ZL20502 en Querétaro. Certificación oficial en BLS, ACLS, PALS, ASLS y Heartsaver. 25 años y más de 7,000 personas capacitadas al año."
+  structuredData={[faqLd(faqs)]}
+>
+  <!-- HERO. Sin fotografía: la fuerza visual la dan el gradiente, la
+       tipografía y la acreditación verificable. -->
+  <section class="relative overflow-hidden text-white" style="background: var(--grad-hero)">
+    <Container class="relative py-20 sm:py-28">
+      <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.1em] text-white/85 border border-white/25 rounded-[var(--r-pill)] px-4 py-2 mb-7">
+        Centro Internacional de Entrenamiento AHA · {EMPRESA.ahaTrainingCenterId}
+      </p>
+      <h1 class="font-display text-[2.1rem] sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] max-w-4xl">
+        Capacitación que prepara<br class="hidden sm:block" /> para actuar cuando
+        <span class="text-rojo-claro"> cada segundo cuenta</span>.
+      </h1>
+      <p class="mt-6 text-lg text-white/80 max-w-2xl leading-relaxed">
+        Formamos a profesionales de la salud, empresas y comunidades en reanimación
+        y atención de emergencias médicas, con certificación oficial de la American
+        Heart Association. Desde Querétaro, para todo México.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/cursos" class="inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition shadow-[var(--sombra-marca)]">
+          Ver cursos AHA
+        </a>
+        <a href="/empresas" class="inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] border border-white/35 text-white font-semibold hover:bg-white/10 transition">
+          Cotizar para mi empresa
+        </a>
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/15 pt-8">
+        {CIFRAS.map((c) => (
+          <div>
+            <dt class="sr-only">{c.etiqueta}</dt>
+            <dd>
+              <span class="block font-display text-3xl sm:text-4xl font-extrabold text-white cifra">{c.valor}</span>
+              <span class="block text-sm text-white/65 mt-1 leading-snug">{c.etiqueta}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </section>
+
+  <!-- SELECTOR DE NECESIDAD -->
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <SectionTitle
+        eyebrow="Por dónde empezar"
+        titulo="¿Qué necesitas?"
+        sub="Cada ruta lleva a la información que te corresponde, sin rodeos."
+        align="center"
+        class="mb-10"
+      />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {SEGMENTOS.map((s) => (
+          <a href={s.href} class="group flex flex-col p-6 rounded-[var(--r-lg)] bg-surface border border-ink-200 hover:border-rojo hover:shadow-[var(--sombra-md)] transition">
+            <h3 class="font-display text-base font-bold text-ink-900 mb-2">{s.titulo}</h3>
+            <p class="text-sm text-ink-500 leading-relaxed flex-1">{s.texto}</p>
+            <span class="mt-4 text-sm font-semibold text-rojo inline-flex items-center gap-1">
+              {s.cta}
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- CURSOS -->
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container>
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <SectionTitle
+          eyebrow="Oferta educativa"
+          titulo="Cursos con certificación oficial AHA"
+          sub="Todos incluyen materiales oficiales, prácticas con equipo de simulación y eCard de la American Heart Association."
+        />
+        <a href="/cursos" class="text-sm font-semibold text-rojo inline-flex items-center gap-1 hover:gap-2 transition-all">
+          Ver todos →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {cursos.map((c) => (
+          <CourseCard
+            slug={c.id}
+            titulo={c.data.shortTitle}
+            siglas={c.data.siglas}
+            descripcion={c.data.description}
+            precio={c.data.precio}
+            precios={c.data.variantes?.map((v) => v.precio)}
+            duracion={c.data.duracion.split('·')[0].trim()}
+            modalidad={c.data.modalidad}
+            accent={c.data.accent}
+          />
+        ))}
+      </div>
+
+      <!-- El brief pedía un calendario, pero no hay fechas confirmadas. En
+           vez de una página vacía, esto captura a quien sí quiere entrar. -->
+      <div class="mt-10 rounded-[var(--r-lg)] bg-rojo-tinte border border-rojo/15 p-6 sm:p-8 text-center">
+        <h3 class="font-display text-xl font-bold text-ink-900">¿No encuentras una fecha que te acomode?</h3>
+        <p class="mt-2 text-ink-700 max-w-2xl mx-auto">
+          Programamos grupos durante todo el año, y también vamos a tu institución.
+          Dinos qué curso te interesa y te avisamos en cuanto abra el siguiente.
+        </p>
+        <a href={waGeneral()} target="_blank" rel="noopener"
+           class="mt-5 inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-oscuro transition">
+          Avísame de la próxima fecha
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <!-- POR QUÉ NOSOTROS -->
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <SectionTitle
+            eyebrow="Por qué Asesores en Emergencias"
+            titulo={`${aniosTrayectoria()} años enseñando a salvar vidas`}
+          />
+          <div class="mt-5 space-y-4 text-ink-700 leading-relaxed">
+            <p>
+              Desde {EMPRESA.fundacion} formamos a quienes responden ante una emergencia:
+              personal de salud, brigadistas de empresa, docentes y familias. Somos
+              Centro Internacional de Entrenamiento de la American Heart Association
+              con el identificador <strong>{EMPRESA.ahaTrainingCenterId}</strong>, lo que
+              significa que nuestras credenciales son las oficiales de la AHA.
+            </p>
+            <p>
+              Trabajamos con grupos de máximo 12 participantes porque la reanimación
+              no se aprende viendo: se aprende practicando, con el equipo en las manos
+              y un instructor corrigiendo la técnica.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-[var(--r-lg)] p-8 text-white" style="background: var(--grad-navy)">
+          <h3 class="font-display text-lg font-bold mb-5">Cobertura nacional</h3>
+          <p class="text-white/75 text-sm leading-relaxed mb-5">
+            Una red de <strong class="text-white">16 sitios de entrenamiento</strong> con
+            presencia en {ESTADOS_COBERTURA.length} estados. Si necesitas capacitación fuera
+            de Querétaro, te conectamos con la sede más cercana.
+          </p>
+          <ul class="flex flex-wrap gap-2">
+            {ESTADOS_COBERTURA.map((e) => (
+              <li class="text-xs px-3 py-1.5 rounded-[var(--r-pill)] bg-white/10 text-white/85">{e}</li>
+            ))}
+          </ul>
+          <a href="/sedes" class="mt-6 inline-flex text-sm font-semibold text-white hover:underline">
+            Ver la red de sedes →
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- B2B -->
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container>
+      <div class="rounded-[var(--r-lg)] overflow-hidden" style="background: var(--grad-marca)">
+        <div class="p-8 sm:p-12 text-white">
+          <span class="text-xs font-bold uppercase tracking-[0.12em] text-white/80">Para empresas e instituciones</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 max-w-2xl">
+            Un paro cardiaco en tu empresa no espera a la ambulancia.
+          </h2>
+          <p class="mt-4 text-white/85 max-w-2xl leading-relaxed">
+            Capacitamos a tu personal en RCP, uso de DEA y primeros auxilios, en tus
+            instalaciones o en las nuestras. Diseñamos el programa según tu operación,
+            tu sector y el número de personas.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="/empresas" class="inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] bg-white text-rojo-oscuro font-semibold hover:bg-white/90 transition">
+              Conocer el programa
+            </a>
+            <a href={waEmpresas()} target="_blank" rel="noopener"
+               class="inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] border border-white/40 text-white font-semibold hover:bg-white/10 transition">
+              Solicitar cotización
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ. <details> nativo a propósito: el texto vive en el HTML crudo,
+       que es lo que leen los crawlers de IA. Un acordeón en JS lo dejaría
+       invisible para ellos. -->
+  <section class="reveal py-16 sm:py-20" id="preguntas-frecuentes">
+    <Container variant="narrow">
+      <SectionTitle
+        eyebrow="Preguntas frecuentes"
+        titulo="Lo que más nos preguntan"
+        align="center"
+        class="mb-9"
+      />
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group rounded-[var(--r-md)] border border-ink-200 bg-surface px-5 py-4">
+            <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
+              <h3 class="font-display text-base font-bold text-ink-900">{f.q}</h3>
+              <span class="mt-0.5 shrink-0 text-rojo text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-ink-700 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="reveal pb-20">
+    <Container>
+      <div class="rounded-[var(--r-lg)] bg-navy text-white p-8 sm:p-12 text-center">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+          La diferencia entre saber y no saber dura cuatro minutos.
+        </h2>
+        <p class="mt-4 text-white/75 max-w-2xl mx-auto leading-relaxed">
+          Escríbenos y te decimos qué curso te conviene, cuándo es el próximo grupo
+          y qué necesitas para inscribirte.
+        </p>
+        <a href={waGeneral()} target="_blank" rel="noopener"
+           class="mt-7 inline-flex items-center px-7 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition">
+          Hablar por WhatsApp
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

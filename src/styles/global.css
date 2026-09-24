@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/700.css';
+@import '@fontsource/montserrat/800.css';
+@import './tokens.css';
+@import './animations.css';
+
+/* Tailwind v4 — expone los tokens como utilidades */
+@theme {
+  --color-rojo: #C41E3A;
+  --color-rojo-claro: #E63950;
+  --color-rojo-oscuro: #9B1830;
+  --color-rojo-tinte: #FDF2F4;
+  --color-navy: #1A1A2E;
+  --color-navy-claro: #2C2C48;
+  --color-ink-900: #14161F;
+  --color-ink-700: #2E3238;
+  --color-ink-500: #565C66;
+  --color-ink-400: #7A818C;
+  --color-ink-300: #C9CED6;
+  --color-ink-200: #E4E7EC;
+  --color-paper: #FAFAFB;
+  --color-surface: #FFFFFF;
+  --font-display: 'Montserrat', -apple-system, sans-serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink-900);
+    background-color: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink-900);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--rojo);
+    text-decoration: none;
+    transition: color .2s var(--ease);
+  }
+
+  a:hover { color: var(--rojo-oscuro); }
+
+  :focus-visible {
+    outline: 2px solid var(--rojo);
+    outline-offset: 2px;
+    border-radius: var(--r-sm);
+  }
+
+  /* El sitio anuncia cifras (7,000 · 130 · 400). Que no se partan. */
+  .cifra { font-variant-numeric: tabular-nums; }
+}

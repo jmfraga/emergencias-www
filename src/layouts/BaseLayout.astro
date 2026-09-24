@@ -1,0 +1,100 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+import { organizationLd } from '../utils/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown>[];
+}
+
+const {
+  title = 'Asesores en Emergencias — Capacitación en emergencias médicas',
+  description = 'Centro Internacional de Entrenamiento de la American Heart Association en Querétaro. Cursos BLS, ACLS, PALS, ASLS y Heartsaver con certificación oficial.',
+  ogImage = '/og/default.png',
+  ogType = 'website',
+  structuredData = [],
+} = Astro.props;
+
+const siteUrl = Astro.site!;
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const ogUrl = new URL(ogImage, siteUrl).toString();
+const bloques = [organizationLd(siteUrl), ...structuredData];
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#C41E3A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Asesores en Emergencias" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <title>{title}</title>
+
+    {bloques.map((b) => (
+      <script type="application/ld+json" set:html={JSON.stringify(b)} />
+    ))}
+
+    <Analytics />
+    <ClientRouter />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-rojo focus:text-white focus:px-4 focus:py-2 focus:rounded-[var(--r-sm)]"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CookieBanner />
+
+    <script is:inline>
+      (function () {
+        function initReveal() {
+          var prefiereQuieto = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var els = document.querySelectorAll('.reveal:not(.in)');
+          if (prefiereQuieto) {
+            els.forEach(function (el) { el.classList.add('in'); });
+            return;
+          }
+          var obs = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          els.forEach(function (el) { obs.observe(el); });
+        }
+        initReveal();
+        document.addEventListener('astro:page-load', initReveal);
+      })();
+    </script>
+  </body>
+</html>

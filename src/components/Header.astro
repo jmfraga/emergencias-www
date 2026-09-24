@@ -1,0 +1,114 @@
+---
+import Container from './Container.astro';
+import { waGeneral } from '../utils/whatsapp';
+
+// El brief pedía "Calendario" en el menú, pero no hay fechas confirmadas
+// (José Luis, 24-sep-2026: "no publicar fechas, ni calendario"). En su
+// lugar, cada curso ofrece avisar cuando abra la próxima fecha, que además
+// captura el contacto en vez de mostrar una página vacía.
+const NAV = [
+  { href: '/cursos', texto: 'Cursos AHA' },
+  { href: '/empresas', texto: 'Empresas' },
+  { href: '/escuelas', texto: 'Escuelas' },
+  { href: '/sedes', texto: 'Sedes' },
+  { href: '/nosotros', texto: 'Nosotros' },
+  { href: '/blog', texto: 'Blog' },
+  { href: '/contacto', texto: 'Contacto' },
+];
+const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const esActual = (href: string) =>
+  href === '/' ? actual === '/' : actual.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-ink-200">
+  <Container>
+    <div class="flex items-center justify-between h-16 gap-4">
+      <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="Asesores en Emergencias, inicio">
+        <img src="/logo.png" alt="" width="36" height="36" class="h-9 w-auto" />
+        <span class="font-display font-extrabold text-ink-900 leading-none text-[15px] sm:text-base">
+          Asesores en<br class="hidden sm:block" /> Emergencias
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Principal">
+        {NAV.map((i) => (
+          <a
+            href={i.href}
+            aria-current={esActual(i.href) ? 'page' : undefined}
+            class={`px-3 py-2 text-sm font-medium rounded-[var(--r-sm)] transition
+              ${esActual(i.href)
+                ? 'text-rojo bg-rojo-tinte'
+                : 'text-ink-700 hover:text-rojo hover:bg-rojo-tinte/60'}`}
+          >
+            {i.texto}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={waGeneral()}
+          target="_blank"
+          rel="noopener"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--r-pill)] bg-rojo text-white text-sm font-semibold hover:bg-rojo-oscuro transition shadow-[var(--sombra-marca)]"
+        >
+          WhatsApp
+        </a>
+        <button
+          type="button"
+          id="btn-menu"
+          class="lg:hidden p-2 -mr-2 text-ink-700"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="menu-movil" hidden class="lg:hidden pb-4" aria-label="Principal, móvil">
+      <ul class="flex flex-col gap-0.5">
+        {NAV.map((i) => (
+          <li>
+            <a
+              href={i.href}
+              aria-current={esActual(i.href) ? 'page' : undefined}
+              class={`block px-3 py-3 rounded-[var(--r-sm)] font-medium
+                ${esActual(i.href) ? 'text-rojo bg-rojo-tinte' : 'text-ink-700'}`}
+            >
+              {i.texto}
+            </a>
+          </li>
+        ))}
+        <li class="pt-2">
+          <a href={waGeneral()} target="_blank" rel="noopener"
+             class="block text-center px-4 py-3 rounded-[var(--r-pill)] bg-rojo text-white font-semibold">
+            Escríbenos por WhatsApp
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </Container>
+</header>
+
+<script is:inline>
+  (function () {
+    function init() {
+      var btn = document.getElementById('btn-menu');
+      var menu = document.getElementById('menu-movil');
+      if (!btn || !menu || btn.dataset.listo) return;
+      btn.dataset.listo = '1';
+      btn.addEventListener('click', function () {
+        var abierto = !menu.hidden;
+        menu.hidden = abierto;
+        btn.setAttribute('aria-expanded', String(!abierto));
+        btn.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
+      });
+    }
+    init();
+    document.addEventListener('astro:page-load', init);
+  })();
+</script>

@@ -1,0 +1,84 @@
+---
+/**
+ * Banner de consentimiento de cookies. PORTABLE a simacademy-www.
+ *
+ * Aparece sólo si hay algo que consentir (GA4 o píxel configurados) y si la
+ * persona no ha decidido antes. Rechazar es tan fácil como aceptar: los dos
+ * botones tienen el mismo peso visual, sin el patrón oscuro de esconder el
+ * "rechazar" en gris claro.
+ */
+const hayMedicion = Boolean(
+  import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_META_PIXEL_ID,
+);
+---
+
+{hayMedicion && (
+  <div
+    id="cookie-banner"
+    hidden
+    role="dialog"
+    aria-live="polite"
+    aria-label="Aviso de cookies"
+    class="fixed bottom-0 inset-x-0 z-50 p-3 sm:p-4"
+  >
+    <div class="mx-auto max-w-4xl rounded-[var(--r-lg)] bg-navy text-white shadow-[var(--sombra-lg)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+      <p class="text-sm leading-relaxed flex-1 text-white/90">
+        Usamos cookies propias para que el sitio funcione y, si lo autorizas, de
+        terceros para entender cómo se usa y mejorar nuestras campañas. Puedes
+        rechazarlas sin que nada deje de funcionar.
+        <a href="/privacidad" class="underline text-white hover:text-white/80 font-medium">
+          Ver aviso de privacidad
+        </a>.
+      </p>
+      <div class="flex gap-2 shrink-0">
+        <button
+          type="button"
+          data-cookie="rechazar"
+          class="px-4 py-2.5 rounded-[var(--r-pill)] text-sm font-semibold border border-white/35 text-white hover:bg-white/10 transition"
+        >
+          Rechazar
+        </button>
+        <button
+          type="button"
+          data-cookie="aceptar"
+          class="px-4 py-2.5 rounded-[var(--r-pill)] text-sm font-semibold bg-white text-navy hover:bg-white/90 transition"
+        >
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var CLAVE = 'ae-consentimiento-v1';
+      var banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+
+      function leer() {
+        try { return localStorage.getItem(CLAVE); } catch (e) { return 'rechazado'; }
+      }
+      function guardar(v) {
+        try { localStorage.setItem(CLAVE, v); } catch (e) { /* sin persistencia */ }
+      }
+
+      if (!leer()) banner.hidden = false;
+
+      banner.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-cookie]');
+        if (!btn) return;
+        var acepta = btn.dataset.cookie === 'aceptar';
+        guardar(acepta ? 'aceptado' : 'rechazado');
+        banner.hidden = true;
+        if (acepta) window.dispatchEvent(new Event('ae:consentimiento-aceptado'));
+      });
+
+      // Permite reabrirlo desde el pie: <a href="#" data-abrir-cookies>
+      document.addEventListener('click', function (ev) {
+        if (!ev.target.closest('[data-abrir-cookies]')) return;
+        ev.preventDefault();
+        banner.hidden = false;
+      });
+    })();
+  </script>
+)}

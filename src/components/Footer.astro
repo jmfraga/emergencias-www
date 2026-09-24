@@ -1,0 +1,85 @@
+---
+import Container from './Container.astro';
+import { EMPRESA, domicilioUnaLinea, aniosTrayectoria } from '../utils/empresa';
+import { waGeneral } from '../utils/whatsapp';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-navy text-white/80">
+  <Container>
+    <div class="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <img src="/logo.png" alt="" width="32" height="32" class="h-8 w-auto" />
+          <span class="font-display text-lg font-bold text-white">Asesores en Emergencias</span>
+        </div>
+        <p class="text-sm mb-4">
+          Centro Internacional de Entrenamiento de la American Heart Association
+          <strong class="text-white font-semibold">{EMPRESA.ahaTrainingCenterId}</strong>.
+          {aniosTrayectoria()} años capacitando en emergencias médicas.
+        </p>
+        <ul class="flex gap-3 text-sm">
+          <li><a href={EMPRESA.redes.facebook} target="_blank" rel="noopener" class="text-white/70 hover:text-white">Facebook</a></li>
+          <li><a href={EMPRESA.redes.instagram} target="_blank" rel="noopener" class="text-white/70 hover:text-white">Instagram</a></li>
+          <li><a href={EMPRESA.redes.linkedin} target="_blank" rel="noopener" class="text-white/70 hover:text-white">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-base font-bold text-white mb-3">Cursos</h2>
+        <ul class="space-y-1.5 text-sm">
+          <li><a href="/cursos/bls-acls" class="text-white/70 hover:text-white">BLS + ACLS</a></li>
+          <li><a href="/cursos/acls" class="text-white/70 hover:text-white">ACLS</a></li>
+          <li><a href="/cursos/pals" class="text-white/70 hover:text-white">PALS</a></li>
+          <li><a href="/cursos/asls" class="text-white/70 hover:text-white">ASLS</a></li>
+          <li><a href="/cursos/heartsaver" class="text-white/70 hover:text-white">Heartsaver</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-base font-bold text-white mb-3">Soluciones</h2>
+        <ul class="space-y-1.5 text-sm">
+          <li><a href="/empresas" class="text-white/70 hover:text-white">Capacitación para empresas</a></li>
+          <li><a href="/escuelas" class="text-white/70 hover:text-white">Escuelas y comunidad</a></li>
+          <li><a href="/sedes" class="text-white/70 hover:text-white">Red de sedes</a></li>
+          <li><a href="/nosotros" class="text-white/70 hover:text-white">Nosotros</a></li>
+          <li><a href="/blog" class="text-white/70 hover:text-white">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-base font-bold text-white mb-3">Contacto</h2>
+        <ul class="space-y-1.5 text-sm">
+          <li><a href={waGeneral()} target="_blank" rel="noopener" class="text-white/70 hover:text-white">WhatsApp {EMPRESA.telefono}</a></li>
+          <li><a href={`tel:${EMPRESA.telefonoE164}`} class="text-white/70 hover:text-white">Tel. {EMPRESA.telefono}</a></li>
+          <li><a href={`mailto:${EMPRESA.correo}`} class="text-white/70 hover:text-white">{EMPRESA.correo}</a></li>
+          <li class="text-white/60 pt-1">{domicilioUnaLinea()}</li>
+          <li class="text-white/60">{EMPRESA.horario}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Marca hermana. Que ambos sitios se reconozcan explícitamente le dice
+         a los buscadores que son la misma organización, no dos desconocidos
+         intercambiando enlaces. -->
+    <div class="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <p class="text-white/60">
+        Marca hermana:
+        <a href={EMPRESA.marcaHermana.url} class="text-white hover:underline font-medium" rel="me">
+          {EMPRESA.marcaHermana.nombre}
+        </a>
+        — {EMPRESA.marcaHermana.descripcion}.
+      </p>
+      <ul class="flex flex-wrap gap-4 justify-center">
+        <li><a href="/privacidad" class="text-white/70 hover:text-white">Aviso de privacidad</a></li>
+        <li><a href="#" data-abrir-cookies class="text-white/70 hover:text-white">Cookies</a></li>
+      </ul>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-xs text-white/50 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© {anio} {EMPRESA.razonSocial}</p>
+      <p>Querétaro, México</p>
+    </div>
+  </Container>
+</footer>

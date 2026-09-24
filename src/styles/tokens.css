@@ -1,0 +1,67 @@
+/* Asesores en Emergencias — design tokens.
+ *
+ * La paleta NO se inventó: se tomó de las landings vivas de la marca
+ * (emergencias-info/index.html y /blsacls), donde ya estaban declaradas
+ * como --rojo / --rojo-claro / --rojo-oscuro. Tipografía Montserrat +
+ * Inter, igual que esas landings.
+ *
+ * Restricción de diseño que manda sobre todo lo demás: NO HAY FOTOGRAFÍA.
+ * (José Luis, 24-sep-2026: no hay banco de imágenes, ni fotos de cursos,
+ * ni autorizaciones de las personas que aparecerían.) El sitio se sostiene
+ * con tipografía, color, cifras grandes y composición — no con imágenes de
+ * relleno. Por eso los tokens de gradiente y superficie están más
+ * desarrollados de lo habitual: hacen el trabajo que haría una foto.
+ */
+
+:root {
+  /* Marca */
+  --rojo: #C41E3A;
+  --rojo-claro: #E63950;
+  --rojo-oscuro: #9B1830;
+  --rojo-tinte: #FDF2F4;
+  --rojo-tinte-fuerte: #F9DCE1;
+
+  /* Navy — segundo acento, para rutas B2B y bloques sobrios.
+     Evita que una página entera de rojo resulte agresiva. */
+  --navy: #1A1A2E;
+  --navy-claro: #2C2C48;
+
+  /* Escala de tinta */
+  --ink-900: #14161F;
+  --ink-700: #2E3238;
+  --ink-500: #565C66;
+  --ink-400: #7A818C;
+  --ink-300: #C9CED6;
+  --ink-200: #E4E7EC;
+  --paper: #FAFAFB;
+  --surface: #FFFFFF;
+
+  /* Semánticos */
+  --exito: #0F7B3E;
+  --aviso: #B4640A;
+
+  /* Gradientes — hacen de "imagen" donde no hay foto */
+  --grad-marca: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--rojo) 55%, var(--rojo-claro) 100%);
+  --grad-navy: linear-gradient(135deg, var(--navy) 0%, var(--navy-claro) 100%);
+  --grad-hero: linear-gradient(160deg, var(--navy) 0%, #241726 45%, var(--rojo-oscuro) 100%);
+  --grad-suave: linear-gradient(135deg, #FFF5F6 0%, #F4F5F8 100%);
+
+  /* Sombras */
+  --sombra-sm: 0 1px 2px rgba(20, 22, 31, .06), 0 1px 3px rgba(20, 22, 31, .04);
+  --sombra-md: 0 4px 12px rgba(20, 22, 31, .08), 0 2px 6px rgba(20, 22, 31, .04);
+  --sombra-lg: 0 12px 32px rgba(20, 22, 31, .10), 0 4px 12px rgba(20, 22, 31, .06);
+  --sombra-marca: 0 8px 24px rgba(196, 30, 58, .24);
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  /* Tipografía */
+  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

@@ -1,0 +1,88 @@
+---
+/**
+ * Google Analytics 4 + píxel de Meta, con consentimiento previo.
+ *
+ * PORTABLE: este componente y CookieBanner.astro están escritos para
+ * copiarse tal cual a simacademy-www. Solo dependen de dos variables de
+ * entorno y de tokens CSS que existen en ambos proyectos.
+ *
+ * Regla que cumple: NINGÚN script de medición se carga antes de que la
+ * persona acepte. No basta con avisar que usamos cookies — hay que poder
+ * rechazarlas ANTES de que se activen, y eso obliga a cargarlas después
+ * del clic, no a pedir perdón luego.
+ *
+ * Configuración (.env, no se commitea):
+ *   PUBLIC_GA4_ID=G-XXXXXXXXXX
+ *   PUBLIC_META_PIXEL_ID=000000000000000
+ * Si una variable no está definida, ese script simplemente no existe.
+ */
+const GA4 = import.meta.env.PUBLIC_GA4_ID ?? '';
+const PIXEL = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
+const hayAlgo = Boolean(GA4 || PIXEL);
+---
+
+{hayAlgo && (
+  <script is:inline define:vars={{ GA4, PIXEL }}>
+    (function () {
+      var CLAVE = 'ae-consentimiento-v1';
+
+      function cargarGA4() {
+        if (!GA4 || window.__ga4Cargado) return;
+        window.__ga4Cargado = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        // Consent Mode: llegamos aquí sólo con permiso explícito.
+        gtag('consent', 'default', {
+          ad_storage: 'granted',
+          analytics_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+        });
+        gtag('config', GA4, { anonymize_ip: true });
+      }
+
+      function cargarPixel() {
+        if (!PIXEL || window.__pixelCargado) return;
+        window.__pixelCargado = true;
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return; n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0;
+          t.src = v; s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', PIXEL);
+        window.fbq('track', 'PageView');
+      }
+
+      function activar() { cargarGA4(); cargarPixel(); }
+
+      // Sólo si ya había aceptado en una visita anterior.
+      try {
+        if (localStorage.getItem(CLAVE) === 'aceptado') activar();
+      } catch (e) { /* navegación privada: no medimos y ya */ }
+
+      // El banner dispara este evento al aceptar.
+      window.addEventListener('ae:consentimiento-aceptado', activar);
+
+      // Con View Transitions la página no recarga: avisamos a GA4 a mano.
+      document.addEventListener('astro:page-load', function () {
+        if (window.__ga4Cargado && window.gtag) {
+          window.gtag('event', 'page_view', {
+            page_path: location.pathname + location.search,
+          });
+        }
+        if (window.__pixelCargado && window.fbq) window.fbq('track', 'PageView');
+      });
+    })();
+  </script>
+)}

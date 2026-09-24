@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { NOTA_COBERTURA } from '../../utils/precio';
+import { waGeneral } from '../../utils/whatsapp';
+import { breadcrumbLd } from '../../utils/seo';
+
+const cursos = (await getCollection('cursos')).sort((a, b) => a.data.order - b.data.order);
+const profesionales = cursos.filter((c) => c.data.publico === 'profesionales');
+const general = cursos.filter((c) => c.data.publico === 'general');
+const siteUrl = Astro.site!;
+---
+
+<BaseLayout
+  title="Cursos AHA — BLS, ACLS, PALS, ASLS y Heartsaver | Asesores en Emergencias"
+  description="Cursos con certificación oficial de la American Heart Association en Querétaro: BLS, ACLS, PALS, ASLS y Heartsaver. Precios con IVA incluido, grupos de 12 personas y eCard oficial."
+  structuredData={[breadcrumbLd([
+    { nombre: 'Inicio', url: '/' },
+    { nombre: 'Cursos AHA', url: '/cursos' },
+  ], siteUrl)]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-16 sm:py-20">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Cursos AHA
+      </nav>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold max-w-3xl leading-[1.08]">
+        Cursos con certificación oficial de la American Heart Association
+      </h1>
+      <p class="mt-5 text-lg text-white/80 max-w-2xl leading-relaxed">
+        Cada programa incluye materiales oficiales de la AHA, prácticas con equipo de
+        simulación y la eCard correspondiente. Grupos de máximo 12 participantes.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-14 sm:py-18">
+    <Container>
+      <SectionTitle
+        eyebrow="Para profesionales de la salud"
+        titulo="Soporte vital y atención avanzada"
+        sub="Requieren formación clínica previa. Consulta los requisitos de cada curso antes de inscribirte."
+        class="mb-8"
+      />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {profesionales.map((c) => (
+          <CourseCard
+            slug={c.id}
+            titulo={c.data.shortTitle}
+            siglas={c.data.siglas}
+            descripcion={c.data.description}
+            precio={c.data.precio}
+            precios={c.data.variantes?.map((v) => v.precio)}
+            duracion={c.data.duracion.split('·')[0].trim()}
+            modalidad={c.data.modalidad}
+            accent={c.data.accent}
+          />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-14 sm:py-18 bg-surface border-y border-ink-200">
+    <Container>
+      <SectionTitle
+        eyebrow="Para público general, empresas y escuelas"
+        titulo="No necesitas formación médica"
+        sub="Diseñado para quien está cerca cuando ocurre la emergencia: compañeros de trabajo, docentes, familiares."
+        class="mb-8"
+      />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {general.map((c) => (
+          <CourseCard
+            slug={c.id}
+            titulo={c.data.shortTitle}
+            siglas={c.data.siglas}
+            descripcion={c.data.description}
+            precio={c.data.precio}
+            duracion={c.data.duracion.split('·')[0].trim()}
+            modalidad={c.data.modalidad}
+            accent={c.data.accent}
+          />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-14">
+    <Container variant="narrow">
+      <div class="rounded-[var(--r-md)] border border-ink-200 bg-surface p-6 text-sm text-ink-500 leading-relaxed">
+        <p class="mb-2"><strong class="text-ink-900">Sobre los precios.</strong> Todos se publican en pesos mexicanos con IVA incluido. {NOTA_COBERTURA}</p>
+        <p>Para capacitación cerrada de empresas o instituciones, la cotización es por grupo y horas de capacitación. <a href="/empresas" class="font-semibold">Ver capacitación para empresas</a>.</p>
+      </div>
+      <div class="mt-8 text-center">
+        <p class="text-ink-700 mb-4">¿No sabes cuál te corresponde? Te ayudamos a elegir.</p>
+        <a href={waGeneral()} target="_blank" rel="noopener"
+           class="inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-oscuro transition">
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

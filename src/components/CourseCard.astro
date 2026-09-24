@@ -1,0 +1,66 @@
+---
+import { formatearPrecio, rangoPrecios, NOTA_IVA } from '../utils/precio';
+
+interface Props {
+  slug: string;
+  titulo: string;
+  siglas: string;
+  descripcion: string;
+  precio?: number;
+  precios?: number[];
+  duracion: string;
+  modalidad: 'presencial' | 'blended' | 'online';
+  accent?: 'rojo' | 'navy';
+}
+const { slug, titulo, siglas, descripcion, precio, precios, duracion, modalidad, accent = 'rojo' } = Astro.props;
+
+const etiquetaModalidad = { presencial: 'Presencial', blended: 'Presencial + en línea', online: 'En línea' }[modalidad];
+const precioTexto = precios?.length ? rangoPrecios(precios) : precio !== undefined ? formatearPrecio(precio) : null;
+const esNavy = accent === 'navy';
+---
+
+<article class="group h-full flex flex-col rounded-[var(--r-lg)] bg-surface border border-ink-200 overflow-hidden transition hover:shadow-[var(--sombra-lg)] hover:-translate-y-0.5">
+  {/* Sin fotografía disponible: la cabecera es tipográfica. Las siglas del
+      curso son lo que la gente busca y reconoce, así que son el elemento
+      gráfico. */}
+  <div
+    class="px-6 py-7 text-white relative overflow-hidden"
+    style={`background: ${esNavy ? 'var(--grad-navy)' : 'var(--grad-marca)'}`}
+  >
+    <span class="block font-display text-3xl sm:text-[2rem] font-extrabold tracking-tight leading-none">
+      {siglas}
+    </span>
+    <span class="mt-2 inline-block text-[11px] uppercase tracking-wider font-semibold text-white/80">
+      {etiquetaModalidad}
+    </span>
+  </div>
+
+  <div class="p-6 flex flex-col flex-1">
+    <h3 class="font-display text-lg font-bold text-ink-900 leading-snug mb-2">{titulo}</h3>
+    <p class="text-sm text-ink-500 leading-relaxed flex-1">{descripcion}</p>
+
+    <dl class="mt-5 space-y-1.5 text-sm">
+      <div class="flex justify-between gap-3">
+        <dt class="text-ink-400">Duración</dt>
+        <dd class="text-ink-700 text-right">{duracion}</dd>
+      </div>
+      {precioTexto && (
+        <div class="flex justify-between gap-3 items-baseline">
+          <dt class="text-ink-400">Inversión</dt>
+          <dd class="text-ink-900 font-bold cifra">
+            {precioTexto}
+            <span class="block text-[11px] font-normal text-ink-400">{NOTA_IVA}</span>
+          </dd>
+        </div>
+      )}
+    </dl>
+
+    <a
+      href={`/cursos/${slug}`}
+      class="mt-5 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[var(--r-pill)] border border-rojo text-rojo font-semibold text-sm hover:bg-rojo hover:text-white transition"
+    >
+      Ver el curso
+      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+    </a>
+  </div>
+</article>
