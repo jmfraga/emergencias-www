@@ -44,9 +44,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Los encabezados NO fijan color: lo HEREDAN del contenedor.
+     Si se declara aquí `color: var(--ink-900)`, esa regla propia le gana al
+     `text-white` del contenedor padre (la herencia no compite contra una
+     regla directa) y todo encabezado sobre fondo oscuro sale casi negro.
+     Pasó con el h1 del hero y con los títulos del pie de página. */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    color: var(--ink-900);
     line-height: 1.15;
     letter-spacing: -0.02em;
   }

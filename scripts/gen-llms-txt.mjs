@@ -91,7 +91,7 @@ lineas.push(
   '',
   '- [Capacitación para empresas](https://www.emergencias.com.mx/empresas): programas de RCP, DEA y primeros auxilios para personal de empresas e instituciones. Se cotiza por grupo y horas de capacitación.',
   '- [Escuelas y comunidad](https://www.emergencias.com.mx/escuelas): asesoría, consultoría y capacitación para servicio médico escolar y personal docente.',
-  '- [Red de sedes](https://www.emergencias.com.mx/sedes): 16 sitios de entrenamiento en el país.',
+  '- [Red de sitios de entrenamiento](https://www.emergencias.com.mx/sitios): 16 sitios de entrenamiento en el país.',
   '',
   '## Información',
   '',
