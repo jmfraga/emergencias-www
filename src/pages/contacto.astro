@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import { EMPRESA, domicilioUnaLinea } from '../utils/empresa';
+import { waGeneral, waEmpresas } from '../utils/whatsapp';
+import { localBusinessLd, breadcrumbLd } from '../utils/seo';
+
+const siteUrl = Astro.site!;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(domicilioUnaLinea())}`;
+---
+
+<BaseLayout
+  title="Contacto | Asesores en Emergencias"
+  description="WhatsApp y teléfono 442 218 4424, contacto@emergencias.com.mx. Paseo Jurica 105, Col. Jurica, Querétaro. Lunes a viernes de 9:00 a 17:00."
+  structuredData={[
+    localBusinessLd(siteUrl),
+    breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Contacto', url: '/contacto' }], siteUrl),
+  ]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-14 sm:py-20">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Contacto
+      </nav>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Hablemos</h1>
+      <p class="mt-5 text-lg text-white/80 max-w-2xl leading-relaxed">
+        La vía más rápida es WhatsApp: ahí respondemos dudas de cursos, fechas,
+        inscripciones y cotizaciones para empresas.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-14 sm:py-18">
+    <Container>
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div class="space-y-4">
+          <a href={waGeneral()} target="_blank" rel="noopener"
+             class="block p-6 rounded-[var(--r-lg)] text-white transition hover:opacity-95" style="background: var(--grad-marca)">
+            <h2 class="font-display text-xl font-bold">WhatsApp</h2>
+            <p class="text-white/85 mt-1">{EMPRESA.telefono}</p>
+            <p class="text-sm text-white/75 mt-2">Para cursos, fechas e inscripciones. Es donde más rápido contestamos.</p>
+          </a>
+
+          <a href={waEmpresas()} target="_blank" rel="noopener"
+             class="block p-6 rounded-[var(--r-lg)] bg-surface border border-ink-200 hover:border-rojo transition">
+            <h2 class="font-display text-xl font-bold text-ink-900">Cotización para empresas</h2>
+            <p class="text-sm text-ink-500 mt-2">
+              Capacitación para su personal, en sus instalaciones o en las nuestras.
+              Preferimos una llamada breve antes de cotizar.
+            </p>
+          </a>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href={`tel:${EMPRESA.telefonoE164}`} class="p-5 rounded-[var(--r-lg)] bg-surface border border-ink-200 hover:border-rojo transition">
+              <h2 class="font-display font-bold text-ink-900">Teléfono</h2>
+              <p class="text-sm text-ink-700 mt-1">{EMPRESA.telefono}</p>
+            </a>
+            <a href={`mailto:${EMPRESA.correo}`} class="p-5 rounded-[var(--r-lg)] bg-surface border border-ink-200 hover:border-rojo transition">
+              <h2 class="font-display font-bold text-ink-900">Correo</h2>
+              <p class="text-sm text-ink-700 mt-1 break-all">{EMPRESA.correo}</p>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="p-6 rounded-[var(--r-lg)] bg-surface border border-ink-200">
+            <h2 class="font-display text-xl font-bold text-ink-900 mb-4">Dónde estamos</h2>
+            <address class="not-italic text-ink-700 leading-relaxed">
+              {EMPRESA.domicilio.calle}<br />
+              Col. {EMPRESA.domicilio.colonia}, C.P. {EMPRESA.domicilio.cp}<br />
+              {EMPRESA.domicilio.ciudad}, {EMPRESA.domicilio.estado}<br />
+              {EMPRESA.domicilio.pais}
+            </address>
+            {/* Enlace en vez de mapa embebido: un iframe de Google carga
+                rastreadores de terceros en cuanto abre la página, aunque
+                nadie lo use. Así el dato solo viaja si la persona hace clic. */}
+            <a href={mapsUrl} target="_blank" rel="noopener"
+               class="mt-4 inline-flex items-center gap-1.5 font-semibold text-rojo text-sm">
+              Abrir en Google Maps →
+            </a>
+
+            <hr class="my-6 border-ink-200" />
+
+            <h3 class="font-display font-bold text-ink-900 mb-2">Horario de atención</h3>
+            <p class="text-ink-700">{EMPRESA.horario}</p>
+
+            <hr class="my-6 border-ink-200" />
+
+            <h3 class="font-display font-bold text-ink-900 mb-2">Datos fiscales</h3>
+            <p class="text-sm text-ink-500 leading-relaxed">
+              {EMPRESA.razonSocial}<br />
+              RFC {EMPRESA.rfc}
+            </p>
+            <p class="text-sm text-ink-500 mt-2">
+              Facturamos. Indícanoslo al momento de realizar tu pago.
+            </p>
+          </div>
+
+          <div class="mt-4 p-6 rounded-[var(--r-lg)] bg-rojo-tinte border border-rojo/15">
+            <h2 class="font-display font-bold text-ink-900 mb-2">¿Buscas un curso fuera de Querétaro?</h2>
+            <p class="text-sm text-ink-700 leading-relaxed">
+              Tenemos sitios de entrenamiento en 14 estados. Dinos tu ciudad y te
+              conectamos con el más cercano.
+            </p>
+            <a href="/sitios" class="mt-3 inline-flex font-semibold text-rojo text-sm">Ver la red →</a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

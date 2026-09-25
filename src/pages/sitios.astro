@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { SITIOS_ENTRENAMIENTO, ESTADOS_COBERTURA, EMPRESA } from '../utils/empresa';
+import { waLink } from '../utils/whatsapp';
+import { faqLd, breadcrumbLd, type FaqItem } from '../utils/seo';
+
+const siteUrl = Astro.site!;
+
+const waSitio = (estado: string) =>
+  waLink(`Hola. Busco un curso de la AHA en ${estado}. ¿Me pueden conectar con el sitio de entrenamiento más cercano?`);
+
+const faqs: FaqItem[] = [
+  {
+    q: '¿Qué es un sitio de entrenamiento?',
+    a: 'Es una organización autorizada para impartir los cursos de la American Heart Association bajo la supervisión de un Centro Internacional de Entrenamiento. Asesores en Emergencias coordina una red de 16 sitios de entrenamiento en México, todos operando bajo el mismo estándar y emitiendo las mismas credenciales oficiales.',
+  },
+  {
+    q: '¿La certificación es igual en cualquier sitio de la red?',
+    a: 'Sí. Todos los sitios imparten el mismo programa oficial de la American Heart Association y emiten la misma eCard, con validez internacional. El estándar no cambia según la ciudad.',
+  },
+  {
+    q: '¿Cómo me pongo en contacto con el sitio de mi ciudad?',
+    a: 'Escríbenos por WhatsApp indicando el curso que buscas y tu ciudad. Nosotros te conectamos directamente con el sitio de entrenamiento que te corresponde y le damos seguimiento para asegurarnos de que te atiendan.',
+  },
+  {
+    q: '¿Cómo puede mi organización integrarse a la red?',
+    a: 'Recibimos solicitudes de organizaciones interesadas en operar como sitio de entrenamiento. Escríbenos y te explicamos los requisitos, el proceso de alta ante la American Heart Association y lo que implica mantener el estándar.',
+  },
+];
+---
+
+<BaseLayout
+  title="Red de sitios de entrenamiento AHA en México | Asesores en Emergencias"
+  description="16 sitios de entrenamiento de la American Heart Association con presencia en 14 estados de México. Te conectamos con el más cercano para tu curso de BLS, ACLS, PALS o Heartsaver."
+  structuredData={[
+    faqLd(faqs),
+    breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Sitios de entrenamiento', url: '/sitios' }], siteUrl),
+  ]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-16 sm:py-24">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Sitios de entrenamiento
+      </nav>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] max-w-3xl">
+        Una red de {SITIOS_ENTRENAMIENTO.length} sitios de entrenamiento en todo el país
+      </h1>
+      <p class="mt-6 text-lg text-white/80 max-w-2xl leading-relaxed">
+        Coordinada desde Querétaro por el Centro Internacional de Entrenamiento
+        {EMPRESA.ahaTrainingCenterId}. El mismo programa oficial y la misma
+        credencial de la American Heart Association, estés donde estés.
+      </p>
+    </Container>
+  </section>
+
+  <!-- COBERTURA POR ESTADO. Es lo que da señal geográfica a los buscadores
+       sin publicar los datos de contacto de cada sede, que José Luis pidió
+       mantener reservados. Cada estado abre WhatsApp con su nombre ya
+       escrito, para que la solicitud entre identificada. -->
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <SectionTitle
+        eyebrow="Cobertura"
+        titulo={`Presencia en ${ESTADOS_COBERTURA.length} estados`}
+        sub="Elige tu estado y te conectamos con el sitio de entrenamiento que te corresponde."
+        class="mb-10"
+      />
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {ESTADOS_COBERTURA.map((e) => (
+          <li>
+            <a
+              href={waSitio(e)}
+              target="_blank"
+              rel="noopener"
+              class="group flex items-center justify-between gap-2 p-4 rounded-[var(--r-md)] bg-surface border border-ink-200 hover:border-rojo hover:shadow-[var(--sombra-sm)] transition"
+            >
+              <span class="font-medium text-ink-900 text-sm">{e}</span>
+              <span class="text-rojo opacity-0 group-hover:opacity-100 transition" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm text-ink-500">
+        ¿Tu estado no aparece? Escríbenos de todos modos: también llevamos la
+        capacitación a las instalaciones de empresas e instituciones.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container>
+      <SectionTitle
+        eyebrow="La red"
+        titulo="Quiénes la integran"
+        sub="Organizaciones autorizadas que imparten los cursos de la AHA bajo el estándar del Centro Internacional de Entrenamiento."
+        class="mb-8"
+      />
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {SITIOS_ENTRENAMIENTO.map((s) => (
+          <li class="flex items-start gap-3 p-4 rounded-[var(--r-md)] bg-paper border border-ink-200">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-rojo shrink-0" aria-hidden="true"></span>
+            <span class="text-sm text-ink-700">{s}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm text-ink-500 leading-relaxed max-w-2xl">
+        Los datos de contacto de cada sitio no se publican. Escríbenos indicando el
+        curso y tu ciudad, y nosotros te ponemos en contacto directo con quien te
+        corresponde.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20">
+    <Container variant="narrow">
+      <SectionTitle eyebrow="Preguntas frecuentes" titulo="Sobre la red" align="center" class="mb-8" />
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group rounded-[var(--r-md)] border border-ink-200 bg-surface px-5 py-4">
+            <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
+              <h3 class="font-display text-base font-bold text-ink-900">{f.q}</h3>
+              <span class="mt-0.5 shrink-0 text-rojo text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-ink-700 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-[var(--r-lg)] p-8 text-white text-center" style="background: var(--grad-marca)">
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold">¿Quieres integrarte a la red?</h2>
+        <p class="mt-3 text-white/85 leading-relaxed max-w-lg mx-auto">
+          Si tu organización imparte capacitación en emergencias y quiere operar como
+          sitio de entrenamiento de la AHA, escríbenos y te explicamos el proceso.
+        </p>
+        <a
+          href={waLink('Hola. Mi organización está interesada en integrarse a su red como sitio de entrenamiento de la AHA. ¿Me pueden explicar los requisitos?')}
+          target="_blank" rel="noopener"
+          class="mt-6 inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] bg-white text-rojo-oscuro font-semibold hover:bg-white/90 transition"
+        >
+          Preguntar por los requisitos
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

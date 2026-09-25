@@ -43,4 +43,15 @@ const cursos = defineCollection({
   }),
 });
 
-export const collections = { cursos };
+// Textos legales en markdown, para poder actualizarlos sin tocar código.
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    version: z.string(),
+    actualizado: z.string(),
+  }),
+});
+
+export const collections = { cursos, legal };

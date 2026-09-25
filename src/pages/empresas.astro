@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { CIFRAS, ESTADOS_COBERTURA } from '../utils/empresa';
+import { waEmpresas } from '../utils/whatsapp';
+import { faqLd, breadcrumbLd, type FaqItem } from '../utils/seo';
+
+const siteUrl = Astro.site!;
+
+// Contenido basado en las respuestas de José Luis (24-sep-2026): se
+// especializan en cursos AHA pero arman paquetes a la medida; la
+// capacitación puede ser en sitio del cliente o en oficinas; se cotiza por
+// grupo y horas; y prefieren una cita previa para entender la necesidad
+// antes de cotizar. Eso último define el CTA de toda la página.
+const PROBLEMAS = [
+  {
+    t: 'El personal no sabe qué hacer los primeros minutos',
+    d: 'Una ambulancia tarda. Quien está al lado de la persona que colapsa decide el desenlace, y casi nunca es personal de salud.',
+  },
+  {
+    t: 'Tienen un DEA que nadie sabe usar',
+    d: 'El equipo instalado sin personal entrenado da una falsa sensación de seguridad. El desfibrilador solo sirve si alguien lo va a buscar y lo enciende.',
+  },
+  {
+    t: 'La capacitación previa ya venció',
+    d: 'Las credenciales de la AHA se renuevan cada dos años. Sin un programa recurrente, la brigada pierde vigencia sin que nadie lo note.',
+  },
+  {
+    t: 'Necesitan cumplir y que además sirva',
+    d: 'Cubrir el requisito es el piso. Que su gente sepa responder de verdad es lo que cambia el resultado.',
+  },
+];
+
+const PROCESO = [
+  { n: '01', t: 'Diagnóstico', d: 'Una llamada o videollamada para entender su operación, sus riesgos y a cuánta gente hay que capacitar.' },
+  { n: '02', t: 'Propuesta', d: 'Le proponemos el programa, la duración y el costo por grupo, con las opciones que tengan sentido para su caso.' },
+  { n: '03', t: 'Programación', d: 'Acordamos fechas y sede: vamos a sus instalaciones o reciben a su equipo en las nuestras.' },
+  { n: '04', t: 'Capacitación', d: 'Grupos de máximo 12 personas, con práctica real en equipo de simulación.' },
+  { n: '05', t: 'Seguimiento', d: 'Emitimos las credenciales y le avisamos antes de que venzan, para que su brigada no se quede sin vigencia.' },
+];
+
+const SECTORES = [
+  'Gobierno estatal y municipal', 'Hospitales y clínicas', 'Escuelas y universidades',
+  'Industria y manufactura', 'Oficinas corporativas', 'Hotelería y servicios',
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: '¿Van a las instalaciones de la empresa o hay que ir a sus oficinas?',
+    a: 'Las dos cosas. Podemos llevar la capacitación a las instalaciones de su empresa o institución, o recibir a su equipo en nuestras oficinas de Querétaro. La decisión suele depender del número de participantes y de la logística de su operación.',
+  },
+  {
+    q: '¿Cómo se cotiza la capacitación para empresas?',
+    a: 'Por grupo y por horas de capacitación, no por persona. Eso significa que el costo por participante baja conforme el grupo se llena. Para cotizar preferimos una cita breve, telefónica o virtual, que nos permita entender qué necesitan antes de proponer un programa.',
+  },
+  {
+    q: '¿Qué cursos se ofrecen a empresas?',
+    a: 'Nos especializamos en los cursos oficiales de la American Heart Association: Heartsaver de primeros auxilios, RCP y DEA es el más solicitado para personal sin formación médica. También desarrollamos paquetes a la medida combinando contenidos según las necesidades del cliente.',
+  },
+  {
+    q: '¿El personal recibe una credencial oficial?',
+    a: 'Sí. Al acreditar el curso, la American Heart Association emite la eCard correspondiente a nombre de cada participante, con vigencia recomendada de dos años. Es una credencial internacional, no una constancia interna.',
+  },
+  {
+    q: '¿Capacitan fuera de Querétaro?',
+    a: 'Sí. Tenemos una red de 16 sitios de entrenamiento con presencia en 14 estados, y también nos desplazamos a las instalaciones del cliente. Para capacitación fuera de Querétaro pueden aplicar viáticos, que se incluyen en la cotización.',
+  },
+];
+---
+
+<BaseLayout
+  title="Capacitación en emergencias para empresas e instituciones | Asesores en Emergencias"
+  description="Capacitamos a su personal en RCP, uso de DEA y primeros auxilios con certificación oficial de la American Heart Association. En sus instalaciones o en las nuestras, programas a la medida. Cotización por grupo."
+  structuredData={[
+    faqLd(faqs),
+    breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Empresas', url: '/empresas' }], siteUrl),
+  ]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-16 sm:py-24">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Empresas
+      </nav>
+      <p class="text-xs font-bold uppercase tracking-[0.12em] text-white/70 mb-3">
+        Para empresas e instituciones
+      </p>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] max-w-3xl">
+        Su personal puede ser la diferencia entre un susto y una tragedia.
+      </h1>
+      <p class="mt-6 text-lg text-white/80 max-w-2xl leading-relaxed">
+        Capacitamos a equipos de trabajo en reanimación, uso de desfibrilador y
+        primeros auxilios, con certificación oficial de la American Heart
+        Association. En sus instalaciones o en las nuestras.
+      </p>
+      <a href={waEmpresas()} target="_blank" rel="noopener"
+         class="mt-8 inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition shadow-[var(--sombra-marca)]">
+        Solicitar cotización
+      </a>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <SectionTitle
+        eyebrow="Qué resolvemos"
+        titulo="Lo que nos plantean las empresas"
+        class="mb-10"
+      />
+      <div class="grid sm:grid-cols-2 gap-5">
+        {PROBLEMAS.map((p) => (
+          <div class="p-6 rounded-[var(--r-lg)] bg-surface border border-ink-200">
+            <h3 class="font-display text-lg font-bold text-ink-900 mb-2">{p.t}</h3>
+            <p class="text-ink-500 leading-relaxed">{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container>
+      <SectionTitle eyebrow="Cómo trabajamos" titulo="De la llamada a la credencial" class="mb-10" />
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        {PROCESO.map((p) => (
+          <li class="p-5 rounded-[var(--r-lg)] bg-paper border border-ink-200">
+            <span class="font-display text-2xl font-extrabold text-rojo cifra">{p.n}</span>
+            <h3 class="font-display text-base font-bold text-ink-900 mt-2 mb-1.5">{p.t}</h3>
+            <p class="text-sm text-ink-500 leading-relaxed">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <SectionTitle eyebrow="Sectores" titulo="Dónde ya trabajamos" />
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {SECTORES.map((s) => (
+              <li class="text-sm px-4 py-2 rounded-[var(--r-pill)] bg-rojo-tinte text-ink-700 border border-rojo/15">{s}</li>
+            ))}
+          </ul>
+          <p class="mt-6 text-ink-500 leading-relaxed">
+            Entre nuestros clientes hay instituciones del sector salud, redes
+            hospitalarias privadas, dependencias gubernamentales, organismos
+            internacionales, empresas de los sectores energético, industrial y de
+            servicios, e instituciones educativas de alcance nacional e
+            internacional.
+          </p>
+        </div>
+
+        <div class="rounded-[var(--r-lg)] p-8 text-white" style="background: var(--grad-navy)">
+          <h2 class="font-display text-xl font-bold mb-6">Respaldo verificable</h2>
+          <dl class="grid grid-cols-2 gap-6">
+            {CIFRAS.map((c) => (
+              <div>
+                <dt class="sr-only">{c.etiqueta}</dt>
+                <dd>
+                  <span class="block font-display text-3xl font-extrabold cifra">{c.valor}</span>
+                  <span class="block text-sm text-white/65 mt-1 leading-snug">{c.etiqueta}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-6 text-sm text-white/70 leading-relaxed">
+            Cobertura en {ESTADOS_COBERTURA.length} estados. Si su operación tiene
+            varias plazas, coordinamos la capacitación en todas.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container variant="narrow">
+      <SectionTitle eyebrow="Preguntas frecuentes" titulo="Antes de cotizar" align="center" class="mb-8" />
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group rounded-[var(--r-md)] border border-ink-200 bg-paper px-5 py-4">
+            <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
+              <h3 class="font-display text-base font-bold text-ink-900">{f.q}</h3>
+              <span class="mt-0.5 shrink-0 text-rojo text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-ink-700 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-16">
+    <Container variant="narrow">
+      <div class="rounded-[var(--r-lg)] p-8 sm:p-10 text-white text-center" style="background: var(--grad-marca)">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Empecemos por una llamada</h2>
+        <p class="mt-4 text-white/85 leading-relaxed max-w-xl mx-auto">
+          Antes de cotizar preferimos escucharle. Una conversación breve, telefónica
+          o por videollamada, nos deja proponerle algo que de verdad le sirva en vez
+          de un paquete genérico.
+        </p>
+        <a href={waEmpresas()} target="_blank" rel="noopener"
+           class="mt-7 inline-flex items-center px-7 py-3.5 rounded-[var(--r-pill)] bg-white text-rojo-oscuro font-semibold hover:bg-white/90 transition">
+          Agendar por WhatsApp
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

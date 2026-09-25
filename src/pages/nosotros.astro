@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, aniosTrayectoria } from '../utils/empresa';
+import { waGeneral } from '../utils/whatsapp';
+import { breadcrumbLd } from '../utils/seo';
+
+const siteUrl = Astro.site!;
+
+// NOTA: falta el bloque de equipo. José Luis autorizó publicar al Dr. Fraga,
+// a Tanya y a él mismo, pero no tenemos nombres completos, cargos ni fotos.
+// Pendiente de esos datos antes de agregarlo.
+---
+
+<BaseLayout
+  title="Nosotros — Centro Internacional de Entrenamiento AHA ZL20502 | Asesores en Emergencias"
+  description="Desde 2001 capacitamos en emergencias médicas desde Querétaro. Centro Internacional de Entrenamiento de la American Heart Association ZL20502, con más de 130 instructores y 16 sitios de entrenamiento en México."
+  structuredData={[breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Nosotros', url: '/nosotros' }], siteUrl)]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-16 sm:py-24">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Nosotros
+      </nav>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] max-w-3xl">
+        Ayudando a salvar vidas desde {EMPRESA.fundacion}
+      </h1>
+      <p class="mt-6 text-lg text-white/80 max-w-2xl leading-relaxed">
+        {aniosTrayectoria()} años formando a quienes responden cuando alguien se
+        desvanece: personal de salud, brigadistas, docentes y familias.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <div class="grid lg:grid-cols-[1.2fr_1fr] gap-12 items-start">
+        <div class="space-y-5 text-ink-700 leading-relaxed text-lg">
+          <p>
+            Asesores en Emergencias nació en {EMPRESA.fundacion} en Querétaro con una
+            idea simple: la mayoría de las muertes por paro cardiaco ocurren fuera de
+            un hospital, y quien está al lado casi nunca sabe qué hacer. Enseñar a esa
+            persona cambia el desenlace.
+          </p>
+          <p>
+            Somos <strong class="text-ink-900">Centro Internacional de Entrenamiento
+            de la American Heart Association</strong> con el identificador
+            <strong class="text-ink-900">{EMPRESA.ahaTrainingCenterId}</strong>. Eso
+            significa que los cursos que impartimos son los oficiales de la AHA y que
+            las credenciales que reciben nuestros participantes son las mismas que se
+            emiten en cualquier parte del mundo.
+          </p>
+          <p>
+            Trabajamos con grupos de máximo 12 personas porque la reanimación no se
+            aprende de oído. Se aprende con el maniquí enfrente, comprimiendo mal
+            primero y bien después, con alguien corrigiendo la profundidad y el ritmo.
+          </p>
+        </div>
+
+        <div class="rounded-[var(--r-lg)] p-8 text-white" style="background: var(--grad-marca)">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-white/75">
+            Acreditación
+          </p>
+          <p class="font-display text-4xl font-extrabold mt-2 cifra">{EMPRESA.ahaTrainingCenterId}</p>
+          <p class="text-white/85 mt-2 leading-relaxed">
+            Centro Internacional de Entrenamiento<br />American Heart Association
+          </p>
+          <hr class="my-6 border-white/20" />
+          <p class="text-sm text-white/85 leading-relaxed">
+            Registrado como <strong>{EMPRESA.ahaTrainingCenterNombre}</strong>. Las
+            eCards que emitimos son credenciales oficiales de la AHA, verificables en
+            línea y con validez internacional.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal py-16 sm:py-20 bg-surface border-y border-ink-200">
+    <Container>
+      <SectionTitle eyebrow="En números" titulo="Lo que respalda lo que decimos" align="center" class="mb-10" />
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        {CIFRAS.map((c) => (
+          <div class="text-center">
+            <dt class="sr-only">{c.etiqueta}</dt>
+            <dd>
+              <span class="block font-display text-4xl sm:text-5xl font-extrabold text-rojo cifra">{c.valor}</span>
+              <span class="block text-sm text-ink-500 mt-2 leading-snug">{c.etiqueta}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-10 text-center text-ink-500 max-w-2xl mx-auto leading-relaxed">
+        Con presencia en {ESTADOS_COBERTURA.length} estados de la República.
+        <a href="/sitios" class="font-semibold text-rojo">Ver la red de sitios de entrenamiento →</a>
+      </p>
+    </Container>
+  </section>
+
+  <!-- Marca hermana: es la misma empresa, y decirlo abiertamente ayuda tanto
+       a quien busca como a los buscadores. -->
+  <section class="reveal py-16 sm:py-20">
+    <Container variant="narrow">
+      <div class="rounded-[var(--r-lg)] border border-ink-200 bg-surface p-8">
+        <SectionTitle eyebrow="Marca hermana" titulo="SimAcademy" />
+        <p class="mt-4 text-ink-700 leading-relaxed">
+          Además de la capacitación en emergencias, operamos
+          <strong>{EMPRESA.marcaHermana.nombre}</strong>: {EMPRESA.marcaHermana.descripcion.toLowerCase()},
+          dirigida a educadores clínicos y centros de simulación de toda Latinoamérica.
+          Ambas marcas pertenecen a {EMPRESA.razonSocial}.
+        </p>
+        <a href={EMPRESA.marcaHermana.url} target="_blank" rel="noopener"
+           class="mt-4 inline-flex font-semibold text-rojo">
+          Conocer SimAcademy →
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal pb-20">
+    <Container variant="narrow">
+      <div class="rounded-[var(--r-lg)] bg-navy text-white p-8 sm:p-10 text-center">
+        <h2 class="font-display text-2xl font-extrabold">¿Trabajamos juntos?</h2>
+        <p class="mt-3 text-white/75 leading-relaxed">
+          Cuéntanos qué necesitas y te decimos cómo lo resolvemos.
+        </p>
+        <a href={waGeneral()} target="_blank" rel="noopener"
+           class="mt-6 inline-flex items-center px-7 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition">
+          Hablar por WhatsApp
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -87,3 +87,38 @@ export const domicilioUnaLinea = (): string => {
   const d = EMPRESA.domicilio;
   return `${d.calle}, Col. ${d.colonia}, C.P. ${d.cp}, ${d.ciudad}, ${d.estado}`;
 };
+
+/**
+ * Red de sitios de entrenamiento. Lista entregada por José Luis el
+ * 24-sep-2026 como "sitios activos hoy".
+ *
+ * ⚠️ Dos cosas deliberadas:
+ *  1. NO se publican domicilios ni teléfonos. José Luis: "por el momento no
+ *     publicar; si requieren información, contactar a nosotros directo y
+ *     redirigimos". El sitio capta el interés y Asesores en Emergencias
+ *     conecta con la sede — así el lead entra a su CRM en vez de perderse.
+ *  2. Varios son organizaciones terceras. Publicar su nombre como parte de
+ *     la red conviene validarlo con ellas, igual que los logotipos de
+ *     clientes. Pendiente de confirmar con José Luis.
+ *
+ * "Sitios de entrenamiento" es la nomenclatura que aprueba la AHA. No decir
+ * "sedes".
+ */
+export const SITIOS_ENTRENAMIENTO = [
+  'Asesores en Emergencias',
+  'Avance Capacitación Profesional',
+  'Centro de Capacitación en Emergencias Médicas',
+  'Colegio APHEM',
+  'Cruz Roja Mexicana — Estado de México',
+  'Desarrollo Profesional en Medicina de Emergencias',
+  'Emergencias Médicas de Chiapas',
+  'EREES',
+  'Hospital San Javier',
+  'INRED — Innovation Research and Education',
+  'Más Vida',
+  'Quislon Oaxaca',
+  'RCP México',
+  'SASEMEP',
+  'SCAV Tijuana',
+  'SETHAN',
+] as const;

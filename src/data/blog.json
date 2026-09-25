@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "errores-comunes-compresiones-toracicas-feedback-tiempo-real",
+    "archivo": "2026-06-15-errores-comunes-compresiones-toracicas-feedback-tiempo-real.html",
+    "titulo": "Errores comunes al hacer compresiones torácicas (y cómo el feedback en tiempo real los corrige)",
+    "descripcion": "Tasa, profundidad, retroceso y fracción de compresión: los 4 errores que degradan la RCP incluso en personal certificado y cómo la retroalimentación en tiempo real los corrige.",
+    "fecha": "2026-06-15",
+    "imagen": "https://blog.emergencias.com.mx/assets/og/2026-06-15-errores-comunes-compresiones-toracicas-feedback-tiempo-real.jpg"
+  },
+  {
+    "slug": "be-fast-escala-deteccion-evc",
+    "archivo": "be-fast-escala-deteccion-evc.html",
+    "titulo": "BEFAST: La escala que todo profesional de la salud debe dominar",
+    "descripcion": "La escala BEFAST extiende la conocida regla FAST con dos componentes clave: equilibrio y visión. Aprende a usarla para detectar un EVC de forma más sensible en la práctica clínica.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "desfibrilacion-temprana",
+    "archivo": "desfibrilacion-temprana.html",
+    "titulo": "Desfibrilación temprana: por qué cada segundo cuenta",
+    "descripcion": "La desfibrilación en los primeros minutos tras un paro cardíaco puede duplicar las probabilidades de supervivencia. Conoce cómo funciona y por qué es crítica en México.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "golpe-de-calor",
+    "archivo": "golpe-de-calor.html",
+    "titulo": "Golpe de calor: cuándo sospecharlo y cómo actuar a tiempo",
+    "descripcion": "El golpe de calor es una urgencia médica mortal. Conoce las diferencias con el agotamiento por calor, los signos de alarma y los pasos para actuar a tiempo.",
+    "fecha": null,
+    "imagen": "https://blog.emergencias.com.mx/assets/images/golpe-de-calor/hero.jpg"
+  },
+  {
+    "slug": "primeros-auxilios-hogar",
+    "archivo": "primeros-auxilios-hogar.html",
+    "titulo": "Primeros auxilios en el hogar: qué hacer antes de que llegue la ambulancia",
+    "descripcion": "Cada minuto cuenta en una emergencia. Aprende qué hacer en los primeros minutos mientras llega la ambulancia: evaluación, llamado correcto, control de hemorragias, posición de recuperación y más.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "rcp-alta-calidad",
+    "archivo": "rcp-alta-calidad.html",
+    "titulo": "RCP de alta calidad: qué cambia entre hacerlo bien y solo hacerlo",
+    "descripcion": "RCP de alta calidad: la diferencia entre hacerlo bien y solo hacerlo puede representar hasta un 50% más de probabilidades de supervivencia.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "rcp-lactantes-ninos",
+    "archivo": "rcp-lactantes-ninos.html",
+    "titulo": "RCP en lactantes y niños: qué cambia respecto al adulto",
+    "descripcion": "Las técnicas de RCP en lactantes y niños no son una versión pequeña del protocolo para adultos. Conoce las diferencias críticas en compresiones, ventilaciones, profundidad y ritmo que pueden salvar una vida pediátrica.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "signos-alarma-infarto",
+    "archivo": "signos-alarma-infarto.html",
+    "titulo": "Signos de alarma de un infarto: aprende a identificarlos a tiempo",
+    "descripcion": "Dolor en el pecho, sudor frío, náuseas... ¿Cómo diferenciar un dolor muscular de un infarto? Conoce los signos de alarma que pueden salvarte la vida.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "sindrome-coronario-agudo",
+    "archivo": "sindrome-coronario-agudo.html",
+    "titulo": "Síndrome Coronario Agudo: reconocimiento y manejo prehospitalario",
+    "descripcion": "Todo lo que el personal de emergencias necesita saber sobre el Síndrome Coronario Agudo: clasificación, ECG prehospitalario, tratamiento y derivación oportuna.",
+    "fecha": null,
+    "imagen": null
+  },
+  {
+    "slug": "tiempo-es-cerebro-evc",
+    "archivo": "tiempo-es-cerebro-evc.html",
+    "titulo": "Tiempo es cerebro: lo que tienes que saber sobre un EVC",
+    "descripcion": "El evento vascular cerebral (EVC) es una emergencia donde cada minuto cuenta. Aprende a reconocerlo con la regla F.A.S.T. y actúa a tiempo para salvar tejido cerebral.",
+    "fecha": null,
+    "imagen": null
+  }
+]

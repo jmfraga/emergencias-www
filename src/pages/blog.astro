@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { waGeneral } from '../utils/whatsapp';
+import { breadcrumbLd } from '../utils/seo';
+import articulos from '../data/blog.json';
+
+const siteUrl = Astro.site!;
+
+// FASE 1: el índice vive aquí y los artículos siguen sirviéndose desde
+// blog.emergencias.com.mx, que funciona bien. La migración del contenido a
+// /blog/<slug> con sus 301 es una pasada aparte: son 10 documentos HTML sin
+// estructura uniforme y conviene revisarlos uno por uno, no convertirlos a
+// ciegas. El índice ya da la señal de actualidad que el sitio necesitaba.
+const BASE_BLOG = 'https://blog.emergencias.com.mx';
+
+const fechaLarga = (iso: string | null) =>
+  iso
+    ? new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', {
+        year: 'numeric', month: 'long', day: 'numeric',
+      })
+    : null;
+---
+
+<BaseLayout
+  title="Blog — Emergencias médicas, RCP y primeros auxilios | Asesores en Emergencias"
+  description="Artículos sobre reanimación, atención de emergencias, primeros auxilios y educación en salud, escritos por el equipo de Asesores en Emergencias."
+  structuredData={[breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Blog', url: '/blog' }], siteUrl)]}
+>
+  <section class="text-white" style="background: var(--grad-hero)">
+    <Container class="py-14 sm:py-20">
+      <nav aria-label="Ruta" class="text-sm text-white/60 mb-4">
+        <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Blog
+      </nav>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Blog</h1>
+      <p class="mt-5 text-lg text-white/80 max-w-2xl leading-relaxed">
+        Reanimación, atención de emergencias y primeros auxilios explicados para
+        quien tiene que actuar, no solo para quien tiene que aprobar un examen.
+      </p>
+    </Container>
+  </section>
+
+  <section class="reveal py-14 sm:py-18">
+    <Container>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {articulos.map((a) => (
+          <article class="group h-full flex flex-col rounded-[var(--r-lg)] bg-surface border border-ink-200 overflow-hidden transition hover:shadow-[var(--sombra-md)] hover:-translate-y-0.5">
+            <a href={`${BASE_BLOG}/${a.archivo}`} class="flex flex-col h-full">
+              <div class="h-1.5" style="background: var(--grad-marca)"></div>
+              <div class="p-6 flex flex-col flex-1">
+                {fechaLarga(a.fecha) && (
+                  <time datetime={a.fecha!} class="text-xs font-semibold uppercase tracking-wider text-rojo mb-2">
+                    {fechaLarga(a.fecha)}
+                  </time>
+                )}
+                <h2 class="font-display text-lg font-bold text-ink-900 leading-snug mb-2 group-hover:text-rojo transition">
+                  {a.titulo}
+                </h2>
+                <p class="text-sm text-ink-500 leading-relaxed flex-1">{a.descripcion}</p>
+                <span class="mt-4 text-sm font-semibold text-rojo inline-flex items-center gap-1">
+                  Leer
+                  <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="reveal pb-20">
+    <Container variant="narrow">
+      <div class="rounded-[var(--r-lg)] bg-navy text-white p-8 text-center">
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold">
+          Leer está bien. Practicar salva vidas.
+        </h2>
+        <p class="mt-3 text-white/75 leading-relaxed max-w-lg mx-auto">
+          Ningún artículo sustituye poner las manos sobre el maniquí. Si quieres
+          aprender a hacerlo de verdad, tenemos un curso para ti.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3 justify-center">
+          <a href="/cursos" class="inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition">
+            Ver cursos
+          </a>
+          <a href={waGeneral()} target="_blank" rel="noopener"
+             class="inline-flex items-center px-6 py-3 rounded-[var(--r-pill)] border border-white/35 text-white font-semibold hover:bg-white/10 transition">
+            Preguntar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
