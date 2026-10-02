@@ -21,8 +21,14 @@ export const EMPRESA = {
   fundacion: 2001,
 
   /** Identificador como Centro Internacional de Entrenamiento de la AHA.
-   *  Verificable y nunca antes publicado: es el activo de credibilidad
-   *  más fuerte del sitio. Va en el hero, no enterrado en "Nosotros". */
+   *
+   *  ⚠️ NO SE PUBLICA. Decisión de José Luis (2-oct-2026): "no debe ir el
+   *  número de Centro, no hace falta; si alguien quisiera verificar lo
+   *  podemos orientar, nadie pregunta por algún número". Tiene razón desde
+   *  marketing: el código no le dice nada a quien compra; lo que vende es
+   *  "Centro Internacional de Entrenamiento de la American Heart
+   *  Association". Se conserva aquí como dato institucional interno.
+   *  No volver a ponerlo en una página sin pedírselo a él. */
   ahaTrainingCenterId: 'ZL20502',
   ahaTrainingCenterNombre: 'Asesores en Emergencias y Desastres',
   /** ⚠️ CONFIRMAR con la acreditación: José Luis respondió "creo que 2006".
@@ -121,4 +127,35 @@ export const SITIOS_ENTRENAMIENTO = [
   'SASEMEP',
   'SCAV Tijuana',
   'SETHAN',
+] as const;
+
+/**
+ * Equipo publicable. José Luis (2-oct-2026): "podría ir nuestras imágenes
+ * como parte del equipo, igual que en la de SimAcademy... a ti Juan Manuel
+ * te pondría como CEO de Asesores, igual podría llevar una biografía corta
+ * enfocada a Asesores en Emergencias".
+ *
+ * Son las tres únicas personas con autorización para publicarse. Las
+ * credenciales son las mismas que ya están publicadas en simacademy.lat/sobre
+ * — no se inventó ninguna; solo se reorientó la biografía a esta marca.
+ */
+export const EQUIPO = [
+  {
+    nombre: 'Juan Manuel Fraga',
+    cargo: 'CEO',
+    bio: 'Médico, Maestro en Liderazgo Educativo y Doctor en Ciencias de la Salud. Fundó Asesores en Emergencias en 2001 y la llevó a ser Centro Internacional de Entrenamiento de la American Heart Association. Su trabajo se ha centrado en que la formación en emergencias se practique, no solo se escuche.',
+    foto: '/team/juan-manuel-fraga.jpg',
+  },
+  {
+    nombre: 'José Luis Pérez Espino',
+    cargo: 'Director de Asesores en Emergencias y Desastres',
+    bio: 'Paramédico, licenciado en Administración y MBA. Lleva 25 años en la formación de profesionales de la salud en emergencias y desastres, y dirige la operación académica y comercial de la empresa en todo el país.',
+    foto: '/team/jose-luis-perez-espino.jpg',
+  },
+  {
+    nombre: 'Tanya Loizaga Melhado',
+    cargo: 'Encargada de oficina',
+    bio: 'Licenciada en Pedagogía. Coordina la operación diaria: inscripciones, logística de los grupos y la emisión de credenciales. Es quien se asegura de que cada participante llegue al curso con todo resuelto.',
+    foto: '/team/tanya-loizaga-melhado.jpg',
+  },
 ] as const;

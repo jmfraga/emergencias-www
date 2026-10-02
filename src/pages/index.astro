@@ -22,7 +22,7 @@ const SEGMENTOS = [
 const faqs: FaqItem[] = [
   {
     q: '¿Qué es un Centro Internacional de Entrenamiento de la AHA?',
-    a: 'Es una organización autorizada por la American Heart Association para impartir sus cursos y emitir sus credenciales oficiales. Asesores en Emergencias opera con el identificador ZL20502 desde Querétaro, México, y las eCards que emite son válidas internacionalmente.',
+    a: 'Es una organización autorizada por la American Heart Association para impartir sus cursos y emitir sus credenciales oficiales. Asesores en Emergencias opera como Centro Internacional de Entrenamiento desde Querétaro, México, y las eCards que emite son válidas internacionalmente.',
   },
   {
     q: '¿Qué es una eCard y cómo la recibo?',
@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 
 <BaseLayout
   title="Asesores en Emergencias — Cursos AHA de BLS, ACLS, PALS y primeros auxilios"
-  description="Centro Internacional de Entrenamiento de la American Heart Association ZL20502 en Querétaro. Certificación oficial en BLS, ACLS, PALS, ASLS y Heartsaver. 25 años y más de 7,000 personas capacitadas al año."
+  description="Centro Internacional de Entrenamiento de la American Heart Association en Querétaro. Certificación oficial en BLS, ACLS, PALS, ASLS y Heartsaver. 25 años y más de 7,000 personas capacitadas al año."
   structuredData={[faqLd(faqs)]}
 >
   <!-- HERO. Sin fotografía: la fuerza visual la dan el gradiente, la
@@ -57,7 +57,7 @@ const faqs: FaqItem[] = [
   <section class="relative overflow-hidden text-white" style="background: var(--grad-hero)">
     <Container class="relative py-20 sm:py-28">
       <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.1em] text-white/85 border border-white/25 rounded-[var(--r-pill)] px-4 py-2 mb-7">
-        Centro Internacional de Entrenamiento AHA · {EMPRESA.ahaTrainingCenterId}
+        Centro Internacional de Entrenamiento · American Heart Association
       </p>
       <h1 class="font-display text-[2.1rem] sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] max-w-4xl">
         Capacitación que prepara<br class="hidden sm:block" /> para actuar cuando
@@ -174,9 +174,9 @@ const faqs: FaqItem[] = [
             <p>
               Desde {EMPRESA.fundacion} formamos a quienes responden ante una emergencia:
               personal de salud, brigadistas de empresa, docentes y familias. Somos
-              Centro Internacional de Entrenamiento de la American Heart Association
-              con el identificador <strong>{EMPRESA.ahaTrainingCenterId}</strong>, lo que
-              significa que nuestras credenciales son las oficiales de la AHA.
+              Centro Internacional de Entrenamiento de la American Heart
+              Association, lo que significa que nuestras credenciales son las
+              oficiales de la AHA.
             </p>
             <p>
               Trabajamos con grupos de máximo 12 participantes porque la reanimación

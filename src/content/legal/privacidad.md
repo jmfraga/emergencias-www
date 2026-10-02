@@ -23,7 +23,7 @@ Paseo Jurica #105, Interior 29, Colonia Jurica, C.P. 76100, Querétaro, Queréta
 
 | Marca | Sitios | Qué ofrece |
 |---|---|---|
-| **Asesores en Emergencias** | emergencias.com.mx | Capacitación en emergencias médicas como Centro Internacional de Entrenamiento de la American Heart Association (AHA), identificador **ZL20502** |
+| **Asesores en Emergencias** | emergencias.com.mx | Capacitación en emergencias médicas como Centro Internacional de Entrenamiento de la American Heart Association (AHA) |
 | **SimAcademy®** | simacademy.lat, info.simacademy.lat, blog.simacademy.lat, moodle.simacademy.lat | Formación en simulación clínica, debriefing y certificación EuSim |
 
 Ambas marcas pertenecen y son operadas por la misma razón social. Cuando en este Aviso decimos "nosotros" nos referimos a Asesores en Emergencias y Desastres, S. de R.L. de C.V., con independencia de la marca por la que usted nos haya contactado.

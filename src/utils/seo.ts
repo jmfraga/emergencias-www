@@ -50,7 +50,6 @@ export function organizationLd(siteUrl: URL) {
         name: 'American Heart Association',
         url: 'https://www.heart.org',
       },
-      identifier: EMPRESA.ahaTrainingCenterId,
     },
     contactPoint: [
       {

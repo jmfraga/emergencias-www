@@ -2,20 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/Container.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, aniosTrayectoria } from '../utils/empresa';
+import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, EQUIPO, aniosTrayectoria } from '../utils/empresa';
 import { waGeneral } from '../utils/whatsapp';
 import { breadcrumbLd } from '../utils/seo';
 
 const siteUrl = Astro.site!;
 
-// NOTA: falta el bloque de equipo. José Luis autorizó publicar al Dr. Fraga,
-// a Tanya y a él mismo, pero no tenemos nombres completos, cargos ni fotos.
-// Pendiente de esos datos antes de agregarlo.
 ---
 
 <BaseLayout
-  title="Nosotros — Centro Internacional de Entrenamiento AHA ZL20502 | Asesores en Emergencias"
-  description="Desde 2001 capacitamos en emergencias médicas desde Querétaro. Centro Internacional de Entrenamiento de la American Heart Association ZL20502, con más de 130 instructores y 16 sitios de entrenamiento en México."
+  title="Nosotros — Centro Internacional de Entrenamiento AHA | Asesores en Emergencias"
+  description="Desde 2001 capacitamos en emergencias médicas desde Querétaro. Centro Internacional de Entrenamiento de la American Heart Association, con más de 130 instructores y 16 sitios de entrenamiento en México."
   structuredData={[breadcrumbLd([{ nombre: 'Inicio', url: '/' }, { nombre: 'Nosotros', url: '/nosotros' }], siteUrl)]}
 >
   <section class="text-white" style="background: var(--grad-hero)">
@@ -45,8 +42,7 @@ const siteUrl = Astro.site!;
           </p>
           <p>
             Somos <strong class="text-ink-900">Centro Internacional de Entrenamiento
-            de la American Heart Association</strong> con el identificador
-            <strong class="text-ink-900">{EMPRESA.ahaTrainingCenterId}</strong>. Eso
+            de la American Heart Association</strong>. Eso
             significa que los cursos que impartimos son los oficiales de la AHA y que
             las credenciales que reciben nuestros participantes son las mismas que se
             emiten en cualquier parte del mundo.
@@ -62,13 +58,13 @@ const siteUrl = Astro.site!;
           <p class="text-xs font-bold uppercase tracking-[0.12em] text-white/75">
             Acreditación
           </p>
-          <p class="font-display text-4xl font-extrabold mt-2 cifra">{EMPRESA.ahaTrainingCenterId}</p>
-          <p class="text-white/85 mt-2 leading-relaxed">
-            Centro Internacional de Entrenamiento<br />American Heart Association
+          <p class="font-display text-3xl font-extrabold mt-2 leading-tight">
+            Centro Internacional<br />de Entrenamiento
           </p>
+          <p class="text-white/85 mt-2 leading-relaxed">American Heart Association</p>
           <hr class="my-6 border-white/20" />
           <p class="text-sm text-white/85 leading-relaxed">
-            Registrado como <strong>{EMPRESA.ahaTrainingCenterNombre}</strong>. Las
+            Registrados como <strong>{EMPRESA.ahaTrainingCenterNombre}</strong>. Las
             eCards que emitimos son credenciales oficiales de la AHA, verificables en
             línea y con validez internacional.
           </p>
@@ -95,6 +91,41 @@ const siteUrl = Astro.site!;
         Con presencia en {ESTADOS_COBERTURA.length} estados de la República.
         <a href="/sitios" class="font-semibold text-rojo">Ver la red de sitios de entrenamiento →</a>
       </p>
+    </Container>
+  </section>
+
+  <!-- EQUIPO. Solo estas tres personas tienen autorización para publicarse
+       (José Luis, 2-oct-2026). Las fotos y credenciales son las mismas que
+       ya están publicadas en simacademy.lat/sobre; las biografías se
+       reorientaron a esta marca. -->
+  <section class="reveal py-16 sm:py-20">
+    <Container>
+      <SectionTitle
+        eyebrow="Quiénes lo hacemos"
+        titulo="El equipo"
+        sub="Detrás de cada curso hay un equipo pequeño que lo diseña, lo opera y responde el WhatsApp."
+        align="center"
+        class="mb-10"
+      />
+      <div class="grid sm:grid-cols-3 gap-6">
+        {EQUIPO.map((p) => (
+          <article class="rounded-[var(--r-lg)] bg-surface border border-ink-200 overflow-hidden h-full flex flex-col">
+            <img
+              src={p.foto}
+              alt={`Retrato de ${p.nombre}`}
+              width="400"
+              height="400"
+              loading="lazy"
+              class="w-full aspect-square object-cover"
+            />
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display text-lg font-bold text-ink-900 leading-snug">{p.nombre}</h3>
+              <p class="text-sm font-semibold text-rojo mt-0.5 mb-3">{p.cargo}</p>
+              <p class="text-sm text-ink-500 leading-relaxed flex-1">{p.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </Container>
   </section>
 

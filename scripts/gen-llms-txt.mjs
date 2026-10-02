@@ -54,7 +54,7 @@ const lineas = [
   '# Asesores en Emergencias',
   '',
   '> Centro Internacional de Entrenamiento de la American Heart Association',
-  '> (identificador ZL20502) con sede en Querétaro, México. Desde 2001 imparte',
+  '> con sede en Querétaro, México. Desde 2001 imparte',
   '> cursos de reanimación y atención de emergencias médicas con certificación',
   '> oficial de la AHA, y capacitación a empresas, escuelas e instituciones en',
   '> todo el país.',
