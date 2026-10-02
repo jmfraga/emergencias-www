@@ -36,6 +36,8 @@ faqs:
     a: "Al completar satisfactoriamente ambos componentes se emiten las eCards de la American Heart Association de BLS y de ACLS."
   - q: "¿Debo prepararme antes del curso?"
     a: "Sí. Hay que revisar los materiales asignados y completar las evaluaciones previas de ACLS antes de la sesión presencial. El trabajo previo no es opcional: es requisito de la AHA."
+foto: "compresiones-feedback"
+fotoAlt: "Práctica de compresiones torácicas sobre maniquí, con tablet de retroalimentación en tiempo real que mide profundidad y ritmo."
 publico: profesionales
 accent: rojo
 featured: true

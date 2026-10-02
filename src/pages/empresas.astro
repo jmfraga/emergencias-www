@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/Container.astro';
 import SectionTitle from '../components/SectionTitle.astro';
+import Foto from '../components/Foto.astro';
 import { CIFRAS, ESTADOS_COBERTURA } from '../utils/empresa';
 import { waEmpresas } from '../utils/whatsapp';
 import { faqLd, breadcrumbLd, type FaqItem } from '../utils/seo';
@@ -99,6 +100,18 @@ const faqs: FaqItem[] = [
       </a>
     </Container>
   </section>
+
+  {/* Lo que una empresa quiere ver antes de cotizar es con qué se va a
+      capacitar a su gente. Esta foto no tiene personas, así que además no
+      depende del consentimiento pendiente. */}
+  <Container class="-mt-8 sm:-mt-10 relative z-10">
+    <Foto
+      nombre="estaciones-practica"
+      alt="Cuatro estaciones de práctica con maniquíes y tabletas de retroalimentación preparadas para un grupo."
+      prioritaria
+      class="block aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-[var(--r-lg)] shadow-[var(--sombra-lg)]"
+    />
+  </Container>
 
   <section class="reveal py-16 sm:py-20">
     <Container>

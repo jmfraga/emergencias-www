@@ -33,6 +33,8 @@ faqs:
     a: "Primeros auxilios, RCP en adultos, niños y lactantes, uso del DEA y atención de la obstrucción de la vía aérea."
   - q: "¿Recibo una certificación al finalizar?"
     a: "Sí. Al completar el curso y las evaluaciones correspondientes obtienes la eCard Heartsaver de la American Heart Association."
+foto: "dea-parches"
+fotoAlt: "Maniquí con los parches de un desfibrilador externo automático ya colocados, listo para la práctica."
 publico: general
 accent: navy
 featured: true

@@ -35,6 +35,8 @@ faqs:
     a: "Sí. Hay que revisar el material previo y completar la evaluación correspondiente antes de la sesión presencial."
   - q: "¿Qué certificación obtengo al aprobar el curso?"
     a: "Al completar satisfactoriamente las evaluaciones teóricas y prácticas obtienes la eCard de PALS de la American Heart Association."
+foto: "rcp-lactante"
+fotoAlt: "Práctica de reanimación en maniquí de lactante durante un curso de soporte vital pediátrico."
 publico: profesionales
 accent: rojo
 featured: true

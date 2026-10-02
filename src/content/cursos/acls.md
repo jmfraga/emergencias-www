@@ -35,6 +35,8 @@ faqs:
     a: "Sí. Hay que revisar los materiales asignados y completar la evaluación previa al curso antes de asistir a la sesión presencial."
   - q: "¿Qué certificación obtengo al aprobar el curso?"
     a: "Al completar satisfactoriamente las evaluaciones teóricas y prácticas obtienes la eCard de ACLS de la American Heart Association."
+foto: "via-aerea"
+fotoAlt: "Manejo de vía aérea sobre maniquí durante una práctica de soporte vital avanzado."
 publico: profesionales
 accent: rojo
 featured: true

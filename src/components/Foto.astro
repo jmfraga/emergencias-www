@@ -1,0 +1,34 @@
+---
+/**
+ * Foto del banco propio. Sirve WebP con respaldo JPG, con las dimensiones
+ * declaradas para que la página no salte al cargar.
+ *
+ * Todas las imágenes de /public/fotos son 1600×900 y provienen del material
+ * del 2-oct-2026. ⚠️ Solo se publican las que NO tienen caras identificables:
+ * la empresa aún no tiene consentimiento escrito de los participantes, y el
+ * que se levante será prospectivo (decisión de JMF, 2-oct). Antes de agregar
+ * una foto nueva aquí, verificar que nadie sea reconocible.
+ */
+interface Props {
+  nombre: string;
+  alt: string;
+  /** La primera imagen visible de la página no debe ser lazy. */
+  prioritaria?: boolean;
+  class?: string;
+  radio?: boolean;
+}
+const { nombre, alt, prioritaria = false, class: cls = '', radio = true } = Astro.props;
+---
+<picture class={cls}>
+  <source srcset={`/fotos/${nombre}.webp`} type="image/webp" />
+  <img
+    src={`/fotos/${nombre}.jpg`}
+    alt={alt}
+    width="1600"
+    height="900"
+    loading={prioritaria ? 'eager' : 'lazy'}
+    decoding={prioritaria ? 'sync' : 'async'}
+    fetchpriority={prioritaria ? 'high' : undefined}
+    class={`w-full h-full object-cover ${radio ? 'rounded-[var(--r-lg)]' : ''}`}
+  />
+</picture>

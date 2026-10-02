@@ -36,6 +36,12 @@ const cursos = defineCollection({
     cupo: z.number().default(12),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })),
 
+    /** Nombre del archivo en /public/fotos, sin extensión. Opcional: ASLS
+     *  aún no tiene foto (se han dado pocos cursos; JMF levanta material
+     *  en el próximo). Sin foto, la página cae en su diseño tipográfico. */
+    foto: z.string().optional(),
+    fotoAlt: z.string().optional(),
+
     publico: z.enum(['profesionales', 'general']).default('profesionales'),
     accent: z.enum(['rojo', 'navy']).default('rojo'),
     featured: z.boolean().default(false),
