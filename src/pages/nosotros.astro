@@ -43,7 +43,7 @@ const siteUrl = Astro.site!;
           </p>
           <p>
             Somos <strong class="text-ink-900">Centro Internacional de Entrenamiento
-            de la American Heart Association</strong>. Eso
+            de la American Heart Association desde {EMPRESA.ahaDesde}</strong>. Eso
             significa que los cursos que impartimos son los oficiales de la AHA y que
             las credenciales que reciben nuestros participantes son las mismas que se
             emiten en cualquier parte del mundo.
@@ -62,7 +62,10 @@ const siteUrl = Astro.site!;
           <p class="font-display text-3xl font-extrabold mt-2 leading-tight">
             Centro Internacional<br />de Entrenamiento
           </p>
-          <p class="text-white/85 mt-2 leading-relaxed">American Heart Association</p>
+          <p class="text-white/85 mt-2 leading-relaxed">
+            American Heart Association<br />
+            <span class="text-white/70 text-sm">desde {EMPRESA.ahaDesde}</span>
+          </p>
           <hr class="my-6 border-white/20" />
           <p class="text-sm text-white/85 leading-relaxed">
             Registrados como <strong>{EMPRESA.ahaTrainingCenterNombre}</strong>. Las

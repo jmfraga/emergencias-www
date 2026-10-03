@@ -31,8 +31,8 @@ export const EMPRESA = {
    *  No volver a ponerlo en una página sin pedírselo a él. */
   ahaTrainingCenterId: 'ZL20502',
   ahaTrainingCenterNombre: 'Asesores en Emergencias y Desastres',
-  /** ⚠️ CONFIRMAR con la acreditación: José Luis respondió "creo que 2006".
-   *  El sitio actual dice 2006 en una página y 2008 en otra. */
+  /** Confirmado por JMF el 2-oct-2026: 2006. (El sitio viejo decía 2006 en
+   *  una página y 2008 en otra; queda zanjado.) */
   ahaDesde: 2006,
 
   domicilio: {
