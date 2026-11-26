@@ -5,7 +5,7 @@ import Container from '../components/Container.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import CourseCard from '../components/CourseCard.astro';
 import Foto from '../components/Foto.astro';
-import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, aniosTrayectoria } from '../utils/empresa';
+import { EMPRESA, CIFRAS, ESTADOS_COBERTURA, CALENDARIO_2027, aniosTrayectoria } from '../utils/empresa';
 import { waGeneral, waEmpresas } from '../utils/whatsapp';
 import { faqLd, type FaqItem } from '../utils/seo';
 
@@ -75,6 +75,9 @@ const faqs: FaqItem[] = [
         </a>
         <a href="/empresas" class="inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] border border-white/35 text-white font-semibold hover:bg-white/10 transition">
           Cotizar para mi empresa
+        </a>
+        <a href={CALENDARIO_2027.url} class="inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] bg-white text-rojo font-semibold hover:bg-rojo-tinte transition">
+          {CALENDARIO_2027.texto}
         </a>
       </div>
 

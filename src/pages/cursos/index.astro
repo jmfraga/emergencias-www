@@ -7,6 +7,7 @@ import CourseCard from '../../components/CourseCard.astro';
 import { NOTA_COBERTURA } from '../../utils/precio';
 import { waGeneral } from '../../utils/whatsapp';
 import { breadcrumbLd } from '../../utils/seo';
+import { CALENDARIO_2027 } from '../../utils/empresa';
 
 const cursos = (await getCollection('cursos')).sort((a, b) => a.data.order - b.data.order);
 const profesionales = cursos.filter((c) => c.data.publico === 'profesionales');
@@ -34,6 +35,25 @@ const siteUrl = Astro.site!;
         Cada programa incluye materiales oficiales de la AHA, prácticas con equipo de
         simulación y la eCard correspondiente. Grupos de máximo 12 participantes.
       </p>
+    </Container>
+  </section>
+
+  {/* Calendario 2027 (Tanya, 26-nov-2026): preinscripción gratuita fuera
+      del sitio; el curso se confirma al juntar 6 personas. */}
+  <section class="pt-10 sm:pt-12">
+    <Container>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-6 sm:p-7 rounded-[var(--r-lg)] bg-rojo-tinte border border-rojo/25">
+        <div>
+          <p class="font-display text-xl sm:text-2xl font-extrabold text-ink-900">Cursos abiertos 2027 en Querétaro</p>
+          <p class="mt-1.5 text-ink-700 leading-relaxed max-w-2xl">
+            BLS y ACLS cada mes; PALS y ASLS cada dos meses. La preinscripción es gratis
+            y nadie paga hasta que su curso se confirma.
+          </p>
+        </div>
+        <a href={CALENDARIO_2027.url} class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-oscuro transition shadow-[var(--sombra-marca)]">
+          {CALENDARIO_2027.texto}
+        </a>
+      </div>
     </Container>
   </section>
 

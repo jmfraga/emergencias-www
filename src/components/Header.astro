@@ -1,11 +1,12 @@
 ---
 import Container from './Container.astro';
 import { waGeneral } from '../utils/whatsapp';
+import { CALENDARIO_2027 } from '../utils/empresa';
 
-// El brief pedía "Calendario" en el menú, pero no hay fechas confirmadas
-// (José Luis, 24-sep-2026: "no publicar fechas, ni calendario"). En su
-// lugar, cada curso ofrece avisar cuando abra la próxima fecha, que además
-// captura el contacto en vez de mostrar una página vacía.
+// El brief pedía "Calendario" en el menú, pero no había fechas confirmadas
+// (José Luis, 24-sep-2026: "no publicar fechas, ni calendario"). Desde el
+// 26-nov-2026 el calendario 2027 vive fuera del sitio con preinscripción
+// gratuita (ver CALENDARIO_2027): se enlaza aparte, no como página propia.
 const NAV = [
   { href: '/cursos', texto: 'Cursos AHA' },
   { href: '/empresas', texto: 'Empresas' },
@@ -47,6 +48,12 @@ const esActual = (href: string) =>
 
       <div class="flex items-center gap-2">
         <a
+          href={CALENDARIO_2027.url}
+          class="hidden lg:inline-flex items-center px-4 py-2.5 rounded-[var(--r-pill)] border border-rojo text-rojo text-sm font-semibold hover:bg-rojo-tinte transition"
+        >
+          Calendario 2027
+        </a>
+        <a
           href={waGeneral()}
           target="_blank"
           rel="noopener"
@@ -83,6 +90,12 @@ const esActual = (href: string) =>
             </a>
           </li>
         ))}
+        <li class="pt-2">
+          <a href={CALENDARIO_2027.url}
+             class="block text-center px-4 py-3 rounded-[var(--r-pill)] border border-rojo text-rojo font-semibold">
+            {CALENDARIO_2027.texto}
+          </a>
+        </li>
         <li class="pt-2">
           <a href={waGeneral()} target="_blank" rel="noopener"
              class="block text-center px-4 py-3 rounded-[var(--r-pill)] bg-rojo text-white font-semibold">

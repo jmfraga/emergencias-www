@@ -159,3 +159,12 @@ export const EQUIPO = [
     foto: '/team/tanya-loizaga-melhado.jpg',
   },
 ] as const;
+
+/** Calendario 2027 de cursos abiertos con preinscripción gratuita (Tanya,
+ *  26-nov-2026). Vive fuera del sitio, en la página que alimenta Clientify;
+ *  allá se avisa que fechas y precios 2027 están en revisión y que nadie
+ *  paga hasta que su curso junta 6 personas y se confirma. */
+export const CALENDARIO_2027 = {
+  url: 'https://tepuedeinteresar.com/cursos-aha-2027-queretaro',
+  texto: 'Calendario 2027 · Preinscríbete',
+} as const;
