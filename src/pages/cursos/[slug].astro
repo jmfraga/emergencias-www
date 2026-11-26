@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/Container.astro';
 import Foto from '../../components/Foto.astro';
-import { EMPRESA } from '../../utils/empresa';
+import { EMPRESA, CALENDARIO_2027 } from '../../utils/empresa';
 import { formatearPrecio, NOTA_IVA, NOTA_COBERTURA } from '../../utils/precio';
 import { waCurso, waAvisoFecha } from '../../utils/whatsapp';
 import { courseLd, faqLd, breadcrumbLd } from '../../utils/seo';
@@ -20,6 +20,12 @@ const { Content } = await render(curso);
 const siteUrl = Astro.site!;
 const url = new URL(`/cursos/${curso.id}`, siteUrl).toString();
 const precioMin = d.precio ?? Math.min(...(d.variantes?.map((v) => v.precio) ?? [0]));
+// El calendario 2027 sólo tiene los cursos para profesionales (BLS/ACLS,
+// PALS, ASLS); Heartsaver sigue inscribiendo por WhatsApp.
+const enCalendario = d.publico === 'profesionales';
+const inscripcion = enCalendario
+  ? { href: CALENDARIO_2027.url, externo: false }
+  : { href: waCurso(d.shortTitle), externo: true };
 ---
 
 <BaseLayout
@@ -48,7 +54,7 @@ const precioMin = d.precio ?? Math.min(...(d.variantes?.map((v) => v.precio) ?? 
       </h1>
       <p class="mt-5 text-lg text-white/80 max-w-2xl leading-relaxed">{d.description}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href={waCurso(d.shortTitle)} target="_blank" rel="noopener"
+        <a href={inscripcion.href} target={inscripcion.externo ? '_blank' : undefined} rel={inscripcion.externo ? 'noopener' : undefined}
            class="inline-flex items-center px-6 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-claro transition shadow-[var(--sombra-marca)]">
           Quiero inscribirme
         </a>
@@ -193,9 +199,9 @@ const precioMin = d.precio ?? Math.min(...(d.variantes?.map((v) => v.precio) ?? 
               </div>
             </dl>
 
-            <a href={waCurso(d.shortTitle)} target="_blank" rel="noopener"
+            <a href={inscripcion.href} target={inscripcion.externo ? '_blank' : undefined} rel={inscripcion.externo ? 'noopener' : undefined}
                class="block text-center px-5 py-3.5 rounded-[var(--r-pill)] bg-rojo text-white font-semibold hover:bg-rojo-oscuro transition">
-              Inscribirme por WhatsApp
+              {enCalendario ? CALENDARIO_2027.texto : 'Inscribirme por WhatsApp'}
             </a>
             <a href={waAvisoFecha(d.shortTitle)} target="_blank" rel="noopener"
                class="block text-center px-5 py-3 rounded-[var(--r-pill)] border border-ink-300 text-ink-700 font-semibold text-sm hover:border-rojo hover:text-rojo transition">
