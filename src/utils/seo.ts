@@ -26,6 +26,8 @@ export function organizationLd(siteUrl: URL) {
     '@id': `${siteUrl.origin}/#organizacion`,
     name: EMPRESA.marca,
     legalName: EMPRESA.razonSocial,
+    description:
+      'Centro Internacional de Entrenamiento de la American Heart Association en Querétaro. Cursos BLS, ACLS, PALS, ASLS y Heartsaver con certificación oficial, abiertos y para empresas.',
     url: siteUrl.origin,
     logo: new URL('/logo.png', siteUrl).toString(),
     email: EMPRESA.correo,
