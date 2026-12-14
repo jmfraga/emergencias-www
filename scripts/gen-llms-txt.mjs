@@ -102,5 +102,13 @@ lineas.push(
   '',
 );
 
+// Artículos del blog (viven en /blog/<slug> desde dic-2026).
+const articulos = JSON.parse(await readFile(new URL('../src/data/blog.json', import.meta.url), 'utf8'));
+lineas.push('## Blog', '');
+for (const a of articulos) {
+  lineas.push(`- [${a.titulo}](https://www.emergencias.com.mx/blog/${a.slug}): ${a.descripcion}`);
+}
+lineas.push('');
+
 await writeFile(salida, lineas.join('\n'), 'utf8');
 console.log(`[llms.txt] escrito ${salida} (${cursos.length} cursos)`);

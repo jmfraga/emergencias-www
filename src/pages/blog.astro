@@ -8,19 +8,13 @@ import articulos from '../data/blog.json';
 
 const siteUrl = Astro.site!;
 
-// FASE 1: el índice vive aquí y los artículos siguen sirviéndose desde
-// blog.emergencias.com.mx, que funciona bien. La migración del contenido a
-// /blog/<slug> con sus 301 es una pasada aparte: son 10 documentos HTML sin
-// estructura uniforme y conviene revisarlos uno por uno, no convertirlos a
-// ciegas. El índice ya da la señal de actualidad que el sitio necesitaba.
-const BASE_BLOG = 'https://blog.emergencias.com.mx';
+// Desde dic-2026 los artículos viven aquí mismo (/blog/<slug>): ver
+// src/pages/blog/[slug].astro. blog.emergencias.com.mx redirige a esas URLs.
 
-const fechaLarga = (iso: string | null) =>
-  iso
-    ? new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', {
-        year: 'numeric', month: 'long', day: 'numeric',
-      })
-    : null;
+const fechaLarga = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', {
+    year: 'numeric', month: 'long', day: 'numeric',
+  });
 ---
 
 <BaseLayout
@@ -46,14 +40,13 @@ const fechaLarga = (iso: string | null) =>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {articulos.map((a) => (
           <article class="group h-full flex flex-col rounded-[var(--r-lg)] bg-surface border border-ink-200 overflow-hidden transition hover:shadow-[var(--sombra-md)] hover:-translate-y-0.5">
-            <a href={`${BASE_BLOG}/${a.archivo}`} class="flex flex-col h-full">
+            <a href={`/blog/${a.slug}`} class="flex flex-col h-full">
+              <img src={a.imagen} alt="" loading="lazy" class="w-full aspect-video object-cover" />
               <div class="h-1.5" style="background: var(--grad-marca)"></div>
               <div class="p-6 flex flex-col flex-1">
-                {fechaLarga(a.fecha) && (
-                  <time datetime={a.fecha!} class="text-xs font-semibold uppercase tracking-wider text-rojo mb-2">
-                    {fechaLarga(a.fecha)}
-                  </time>
-                )}
+                <p class="text-xs font-semibold uppercase tracking-wider text-rojo mb-2">
+                  {a.categoria} · <time datetime={a.fecha}>{fechaLarga(a.fecha)}</time>
+                </p>
                 <h2 class="font-display text-lg font-bold text-ink-900 leading-snug mb-2 group-hover:text-rojo transition">
                   {a.titulo}
                 </h2>
