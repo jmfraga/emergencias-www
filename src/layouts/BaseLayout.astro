@@ -89,7 +89,9 @@ const bloques = [organizationLd(siteUrl), ...structuredData];
             entradas.forEach(function (e) {
               if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
             });
-          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          // threshold 0: una sección más alta que ~8 pantallas nunca alcanza un porcentaje fijo
+          // y se quedaba invisible en el teléfono (lista del blog).
+          }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
           els.forEach(function (el) { obs.observe(el); });
         }
         initReveal();
