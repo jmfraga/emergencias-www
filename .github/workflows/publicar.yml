@@ -1,0 +1,67 @@
+# Publica www.emergencias.com.mx en Cloudflare Pages.
+# - push a `main`: compila y publica (cambios del sitio hechos por JMF/Claude).
+# - push a `blog`: rama de Vita. Solo se aceptan archivos del blog; si pasa la revisión,
+#   compila, publica y adelanta `main` a ese commit. Si toca cualquier otra cosa, no publica nada.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main, blog]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Candado de la rama blog
+        if: github.ref == 'refs/heads/blog'
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::La rama blog no parte del main actual. Hay que hacer pull de main y volver a subir."
+            exit 1
+          fi
+          fuera=$(git diff --name-only origin/main HEAD | grep -vE '^(src/data/blog\.json|src/content/blog/[a-z0-9-]+\.html|public/blog/[a-z0-9-]+/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp))$' || true)
+          if [ -n "$fuera" ]; then
+            echo "::error::La rama blog solo puede tocar archivos del blog. Fuera de lugar:"
+            echo "$fuera"
+            exit 1
+          fi
+          grandes=$(git diff --name-only --diff-filter=AM origin/main HEAD -- public/blog | while read f; do [ "$(stat -c%s "$f")" -gt 1500000 ] && echo "$f"; done || true)
+          if [ -n "$grandes" ]; then
+            echo "::error::Imágenes de más de 1.5 MB (redúcelas a ~1600 px de ancho, JPG):"
+            echo "$grandes"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: node scripts/check-blog.mjs
+      - run: npm ci
+      - run: npm run build
+
+      - name: Subir a Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          msg="${GITHUB_REF_NAME} - $(git log -1 --format=%s | head -c 200)"
+          npx wrangler pages deploy dist --project-name emergencias-www --branch main --commit-hash "$GITHUB_SHA" --commit-message "$msg"
+
+      - name: Adelantar main al commit publicado
+        if: github.ref == 'refs/heads/blog'
+        run: git push origin HEAD:main
